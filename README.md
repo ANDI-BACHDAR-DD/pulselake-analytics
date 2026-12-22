@@ -100,7 +100,7 @@ flowchart TD
 
 **The guard is an allowlist.** "Is it a SELECT?" is the wrong question: `SELECT pg_sleep(60)`, `SELECT set_config(...)` and `SELECT * INTO copy FROM ...` all are. The guard walks the whole tree and refuses every node type, function, table and type conversion it does not know.
 
-**The guard is not the boundary.** A parser written in JavaScript will at some point read a query differently from PostgreSQL. So half of the attack tests skip the guard and send the query straight to the database, which has to refuse by itself:
+**The guard is not the boundary.** A parser written in JavaScript will at some point read a query differently from PostgreSQL. So many of the attack tests skip the guard and send the query straight to the database, which has to refuse by itself:
 
 - `pulselake_reader` may do one thing: `SELECT` on `event_logs`.
 - Its policy looks the project up by transaction id, in a table the query cannot write. A setting such as `app.project_id` would not do, because any `SELECT` can call `set_config()`.
