@@ -1,0 +1,41 @@
+@import "tailwindcss";
+@import "@fontsource-variable/red-hat-display/wght.css";
+@import "@fontsource-variable/red-hat-text/wght.css";
+@import "@fontsource-variable/red-hat-mono/wght.css";
+
+@theme {
+  --font-sans: "Red Hat Text Variable", system-ui, sans-serif;
+  --font-display: "Red Hat Display Variable", system-ui, sans-serif;
+  /* Only for things that are code: SQL, endpoints, partition names. */
+  --font-code: "Red Hat Mono Variable", ui-monospace, monospace;
+  --color-ink: #0c2530;
+  --color-muted: #4a616c;
+  --color-line: #c9d6da;
+  --color-mist: #eaf0f1;
+  --color-paper: #ffffff;
+  /* Water by depth. The charts use the same three steps for P50, P95 and P99, shallow to deep. */
+  --color-shallow: #a9d5dc;
+  --color-middle: #3f93a8;
+  --color-deep: #0f3f52;
+  --color-action: #0b5a73;
+  --color-action-dark: #08455a;
+  --color-action-soft: #d7eaee;
+  /* A marker buoy: failures and nothing else. */
+  --color-buoy: #c93a14;
+  --color-buoy-soft: #fdeae4;
+}
+
+@layer base {
+  * { border-color: var(--color-line); }
+  html { color-scheme: only light; }
+  body { background: var(--color-mist); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+  p, li, dd { text-wrap: pretty; }
+  time, table, .num { font-variant-numeric: tabular-nums; }
+  button:not(:disabled), summary, select { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-action); outline-offset: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+}
