@@ -41,7 +41,8 @@ export default function ResultChart({ columns, rows, axis, measure, type }: { co
             {/* Rows are placed by position, because two rows may carry the same label. */}
             <YAxis type="category" dataKey="row" width={width} interval={0} axisLine={{ stroke: "#7b929c" }} tickLine={false} tick={{ ...TICK, fill: "#0c2530" }} tickFormatter={(i: number) => short(names[i] ?? "", 26)} />
             <Tooltip cursor={{ fill: "#eaf0f1" }} content={<Hint measure={name} />} isAnimationActive={false} />
-            <Bar dataKey="y" fill="#3f93a8" radius={[0, 4, 4, 0]} maxBarSize={22} isAnimationActive={false}>
+            {/* A bar of one pixel for zero, because Recharts leaves out the label of a bar without a size. */}
+            <Bar dataKey="y" minPointSize={1} fill="#3f93a8" radius={[0, 4, 4, 0]} maxBarSize={22} isAnimationActive={false}>
               <LabelList dataKey="y" position="right" formatter={number} fill="#0c2530" fontSize={13} />
             </Bar>
           </BarChart>

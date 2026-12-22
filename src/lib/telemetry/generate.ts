@@ -133,7 +133,7 @@ export function generateSpike({ now, total = 500, seed = now.getTime() }: { now:
       eventName: step, service, endpoint, statusCode,
       latencyMs: stuck ? random.integer(1_200, 3_500) : random.latency(median, spread),
       userIdentifier: `usr_${random.id(8)}`,
-      metadata: { region: random.pick(REGIONS), device: random.pick(DEVICES), request_id: `req_${random.id(12)}`, simulated: true, ...(failed && { error: statusCode === 504 ? "upstream_timeout" : "bad_gateway" }) },
+      metadata: { region: random.pick(REGIONS), device: random.pick(DEVICES), request_id: `req_${random.id(12)}`, simulated: true, ...((step === "payment_submitted" || step === "order_completed") && { provider: random.pick(PROVIDERS) }), ...(failed && { error: statusCode === 504 ? "upstream_timeout" : "bad_gateway" }) },
       occurredAt: new Date(now.getTime() - random.between(0, 4 * MINUTE)),
     };
   }).sort((a, b) => a.occurredAt.getTime() - b.occurredAt.getTime());

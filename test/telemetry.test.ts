@@ -73,6 +73,9 @@ describe("traffic spike", () => {
     expect(percentile(checkout.map((e) => e.latencyMs), 0.5)).toBeGreaterThan(1_000);
     expect(percentile(spike.map((e) => e.latencyMs), 0.99)).toBeGreaterThan(2_500);
   });
+  it("names a provider for every payment, like the rest of the demo data", () => {
+    expect(spike.filter((e) => e.eventName === "payment_submitted").every((e) => typeof e.metadata.provider === "string")).toBe(true);
+  });
   it("would pass the ingestion API's own rules", () => {
     const events = [...spike, ...events500()].map(toRow).map((r) => ({ event_name: r.event_name, service: r.service, endpoint: r.endpoint, status_code: r.status_code, latency_ms: r.latency_ms, user_id: r.user_identifier, metadata: r.metadata, occurred_at: r.occurred_at }));
     expect(batchSchema(30, now).safeParse(events).success).toBe(true);
