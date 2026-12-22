@@ -76,16 +76,9 @@ function Workspace({ project, totals, buckets, partitions, queries, latest }: { 
         </Table>
       </Section>
 
-      {queries.length > 0 && <Section id="queries" title="Saved queries" intro="Written for this data. They will run here once SQL Studio is built.">
+      {queries.length > 0 && <Section id="queries" title="Saved queries" intro="Open one to see its answer in SQL Studio, and change it from there.">
         <ul className="divide-y rounded-lg border bg-paper">
-          {queries.map((q) => (
-            <li key={q.id}>
-              <details className="group">
-                <summary className="px-4 py-3 font-medium marker:text-muted hover:bg-mist sm:px-5">{q.title}</summary>
-                <pre tabIndex={0} className="overflow-x-auto border-t bg-deep px-4 py-4 font-code text-sm leading-relaxed text-white sm:px-5"><code>{q.sqlQuery}</code></pre>
-              </details>
-            </li>
-          ))}
+          {queries.map((q) => <li key={q.id}><Link href={`/dashboard/sql?query=${q.id}`} prefetch={false} className="block px-4 py-3 font-medium hover:bg-mist sm:px-5">{q.title}</Link></li>)}
         </ul>
       </Section>}
 

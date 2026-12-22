@@ -4,7 +4,7 @@ import postgres from "postgres";
 import { env } from "@/lib/env";
 import * as schema from "./schema";
 
-type Database = PostgresJsDatabase<typeof schema>;
+type Database = PostgresJsDatabase<typeof schema> & { $client: postgres.Sql };
 export type Tx = Parameters<Parameters<Database["transaction"]>[0]>[0];
 
 const globalForDb = globalThis as unknown as { pulselakeDb?: Database };

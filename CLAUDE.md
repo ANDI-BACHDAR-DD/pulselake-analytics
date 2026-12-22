@@ -105,4 +105,6 @@ PulseLake is a multi-tenant Cloud Observability and Serverless SQL Analytics pla
 - No `SUPABASE_SERVICE_ROLE_KEY`: the server connects as the `pulselake_app` role and switches to `pulselake_member` for signed-in users, so row-level security applies to every query.
 - PulseLake shares one Supabase project with other apps and lives only in the schemas `pulselake`, `pulselake_private` and `pulselake_partitions`. Never touch the others.
 - A partition holds every project's month, so retention drops it only when it is older than the longest retention any project uses; shorter retentions are enforced by deleting rows.
-- Every setting a query can change with `set_config()` is not a security boundary for SQL Studio (phase 3): the sandbox must take its project from something the user's SQL cannot write.
+- SQL Studio (phase 3) has two layers: `src/lib/sql/guard.ts` (allowlist over the AST, for clear messages) and the `pulselake_reader` role in `0005_sql_sandbox.sql` (the real boundary). Nothing a query can change with `set_config()` may decide what it can read, and the sandbox transaction is never committed.
+- To allow another SQL function, add it to `FUNCTIONS` in `guard.ts` only if it cannot sleep, change settings, run SQL from a string or build huge values from small input.
+- AI uses `gemini-3.6-flash` with a fallback model; its SQL goes through the same guard and sandbox as typed SQL.

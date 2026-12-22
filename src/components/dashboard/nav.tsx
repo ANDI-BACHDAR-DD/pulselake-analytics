@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { selectProject } from "@/app/dashboard/actions";
 
-const LINKS = [{ href: "/dashboard", label: "Overview" }, { href: "/dashboard/projects", label: "Projects and keys" }];
+const LINKS = [{ href: "/dashboard", label: "Overview" }, { href: "/dashboard/sql", label: "SQL Studio" }, { href: "/dashboard/projects", label: "Projects and keys" }];
 
 export function Nav() {
   const path = usePathname();

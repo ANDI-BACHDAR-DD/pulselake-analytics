@@ -18,6 +18,9 @@ const schema = z.object({
   QSTASH_URL: optional,
   QSTASH_CURRENT_SIGNING_KEY: optional,
   QSTASH_NEXT_SIGNING_KEY: optional,
+  // Turns questions into SQL. Without it, SQL Studio works and only the question box says it is off.
+  GEMINI_API_KEY: optional,
+  GEMINI_MODEL: optional,
 });
 
 export type Env = z.infer<typeof schema>;
