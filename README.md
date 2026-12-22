@@ -2,19 +2,42 @@
 
 API telemetry you can question in SQL. PulseLake keeps events in time-partitioned PostgreSQL and shows what averages hide: the slowest requests, when they happened, and which service was behind them.
 
-> Built in four phases. **Phases 1 to 3 are done**: storage, access control, the demo workspace, everything that brings events in, and SQL Studio. Next: the full dashboard, log explorer, retention page and alerts (phase 4).
+**[Open the live demo](https://pulselake-analytics.vercel.app)**, one click, no sign-up. Then press *Simulate traffic spike* and watch two alerts fire.
 
-## What works now
+[![CI](https://github.com/ANDI-BACHDAR-DD/pulselake-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/ANDI-BACHDAR-DD/pulselake-analytics/actions/workflows/ci.yml)
+
+![The overview page: key figures, latency drawn as depth, and requests by outcome](docs/overview.png)
+
+```mermaid
+flowchart LR
+    C["Your services"] -->|"POST /api/v1/ingest"| A["Ingestion API<br/>key, validation"]
+    A -->|"tokens + batch, one script"| R[("Upstash Redis<br/>stream")]
+    R -->|"flush after 2 s or at 500 events"| W["Workers"]
+    Q["QStash<br/>signed calls, schedules"] --> W
+    W -->|"bulk insert"| P
+    W -->|"check rules"| AL["Alerts and incidents"]
+    W -->|"daily: drop old months"| P
+    subgraph DB["PostgreSQL (Supabase)"]
+        P[("event_logs<br/>one partition per month<br/>BRIN on project, time")]
+    end
+    P -->|"row-level security"| D["Dashboard, logs, storage"]
+    P -->|"read-only sandbox"| S["SQL Studio"]
+    G["Gemini"] -->|"writes SQL, checked like any other"| S
+```
+
+## What it does
 
 - **One-click demo**: enters a workspace with 2,500 events from the past 7 days, including a 45-minute payment outage, and five saved queries that lead to its cause.
+- **Dashboard**: P50, P95 and P99 latency, error rate and volume for the last hour, day or week, and the slowest endpoints with a link to their requests.
+- **Log explorer**: search names, endpoints, users and metadata, filter by service, status and latency, follow new events live, and open one to see everything it carries. Filters live in the address, so a view can be shared.
+- **Alerts**: rules on error rate, P99 latency or volume over 5, 15 or 60 minutes. Checked when events are stored and every ten minutes. An incident keeps its peak and closes by itself.
+- **Storage**: what each partition holds, what BRIN saves over a B-tree, retention per project, and a cleanup that runs daily or on demand.
 - **SQL Studio**: write SQL against your own events, see the answer as a table, bars or a line, and export it as CSV or JSON. Mistakes are marked on the line they are on.
 - **Questions in plain English**: Gemini writes the query and explains it. The query is checked before you see it, and sent back to the model once with PostgreSQL's own error if it is wrong.
 - **Ingestion API**: `POST /api/v1/ingest` takes up to 1,000 events per request, answers `202` from a Redis buffer and writes to PostgreSQL in bulk.
 - **Projects and API keys**: keys are shown once, stored as SHA-256 hashes and can be revoked.
 - **Traffic spike**: one button sends 500 events with a failing checkout through the same path as real traffic.
 - **CSV and JSON import**: the browser reads the file, guesses which column is which and shows what will not fit before anything is sent.
-- **Partitioned event store**: `event_logs` is split by month, with a BRIN index per partition. Partitions are created ahead of time, and a default partition catches anything outside them, so an insert never fails for want of one.
-- **Retention**: whole months are dropped once no project needs them; what is left is deleted per project. A dry run reports what would go.
 - **Tenant isolation in the database**: row-level security filters every query a signed-in person makes. A test proves that a query without a project filter still returns only their rows.
 
 ## Sending events
@@ -104,6 +127,12 @@ flowchart TD
 
 **Late partitions.** If events for a month arrive before its partition exists, they wait in the default partition. PostgreSQL then refuses to attach that month, so `create_month_partition` moves those rows across first, in the same transaction.
 
+**One statement checks all rules.** It measures every active rule, opens or raises incidents and resolves the ones that are over. A unique index allows one open incident per rule, so two workers checking at the same moment cannot open two. Rates need at least 10 events: one failure out of two requests at night is not a 50% outage.
+
+**The demo's incident history is real.** Seeding does not write incidents by hand. It runs the alert engine over the simulated outage, ten minutes at a time, as it would have run then.
+
+**Schedules look after themselves.** The QStash token exists only on the server, so the app creates its two recurring jobs itself. They have fixed ids, so doing it again replaces them, and Redis remembers for a day that it was done.
+
 **No side door.** Row-level security on a partitioned table applies to queries through the parent. Each partition therefore lives in a schema nobody can use, with row-level security on and no policy.
 
 ## Different from the spec
@@ -116,6 +145,8 @@ flowchart TD
 | Rate limit only | Plus a daily quota and a storage limit | The free database is 500 MB and shared. One runaway client must not fill it for everyone. |
 | Inject `project_id` into the query | Row-level security in the sandbox role | See "How a query stays inside its project". |
 | `gemini-2.5-flash` with `generateObject` | `gemini-3.6-flash`, with a lighter model as fallback, through `generateText` and `Output.object` | Google no longer offers 2.5 to new API keys, and the AI SDK deprecated `generateObject`. |
+| "Estimated storage cost saved" | Index space saved, in bytes | At this size the cost is a fraction of a cent. The bytes are measured, the price would be a guess. |
+| Recharts for every chart, TanStack Table for logs | Latency is a hand-drawn SVG; logs are a plain table | The depth chart is also on the landing page, which stays free of a chart library. Logs are filtered and paged in PostgreSQL, so there is nothing left for a table library to do. |
 | `project_id` in `event_logs` | No foreign key | It would add a lookup to every inserted row. A trigger removes the events of a deleted project. |
 
 ## Run it locally

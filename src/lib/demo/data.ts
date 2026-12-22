@@ -8,6 +8,14 @@ export const DEMO_PROJECT = {
   retentionDays: 30,
 } as const;
 
+/** Fixed ids, so the app can tell these from rules a visitor added and keep them. The first two catch both the outage in the demo week and the simulated spike. */
+export const DEMO_RULES = [
+  { id: "5e1ec0de-7a11-4c3b-9d20-0c4ec0a72001", metric: "ERROR_RATE_PERCENT", threshold: 5, windowMinutes: 5 },
+  { id: "5e1ec0de-7a11-4c3b-9d20-0c4ec0a72002", metric: "P99_LATENCY_MS", threshold: 2000, windowMinutes: 5 },
+  { id: "5e1ec0de-7a11-4c3b-9d20-0c4ec0a72003", metric: "EVENT_COUNT", threshold: 2000, windowMinutes: 60 },
+] as const;
+export const isDemoRule = (id: string) => DEMO_RULES.some((r) => r.id === id);
+
 type Preset = { title: string; chartType: "TABLE" | "BAR" | "LINE"; sqlQuery: string };
 
 /** Written the way an analyst would in SQL Studio: event_logs without a schema, and no project filter, which the platform adds. */

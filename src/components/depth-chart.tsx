@@ -1,9 +1,12 @@
+import { timeTicks } from "@/lib/sql/chart";
 import type { LatencyBucket } from "@/lib/telemetry/percentile";
-import { formatMs } from "@/lib/utils";
+import { formatMs, formatNumber, formatPercent, formatUtc } from "@/lib/utils";
+import { ChartReader } from "./chart-reader";
 
 const WIDTH = 1200;
 const TICKS = [100, 500, 1_000, 2_000, 4_000];
 const day = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+const hour = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
 
 /**
  * Latency drawn as depth: the surface is 0 ms, and the slower a request, the deeper it lies. P50, P95 and P99 are three
@@ -16,10 +19,26 @@ export function DepthChart({ buckets, height = 300, label, legendClass = "px-4" 
   const floor = height - 34;
   const x = (i: number) => (buckets.length < 2 ? 0 : (i / (buckets.length - 1)) * WIDTH);
   const y = (ms: number) => surface + Math.sqrt(ms / (deepest * 1.05)) * (floor - surface);
-  const area = (pick: (b: LatencyBucket) => number) => `M0 ${surface} ${buckets.map((b, i) => `L${x(i).toFixed(1)} ${y(pick(b)).toFixed(1)}`).join(" ")} L${WIDTH} ${surface}Z`;
+  // A period without events has no latency, which is not the same as 0 ms. The water stops there and starts again after it.
+  const runs: { from: number; to: number }[] = [];
+  buckets.forEach((b, i) => {
+    if (b.events === 0) return;
+    const run = runs.at(-1);
+    if (run && run.to === i - 1) run.to = i;
+    else runs.push({ from: i, to: i });
+  });
+  const half = WIDTH / Math.max(1, buckets.length - 1) / 2;
+  const area = (pick: (b: LatencyBucket) => number) => runs.map(({ from, to }) => {
+    const depth = (i: number) => y(pick(buckets[i]!)).toFixed(1);
+    const [left, right] = [Math.max(0, x(from) - half).toFixed(1), Math.min(WIDTH, x(to) + half).toFixed(1)];
+    const between = buckets.slice(from, to + 1).map((_, n) => `L${x(from + n).toFixed(1)} ${depth(from + n)}`).join(" ");
+    return `M${left} ${surface} L${left} ${depth(from)} ${between} L${right} ${depth(to)} L${right} ${surface}Z`;
+  }).join(" ");
   const worst = buckets.reduce((a, b) => (b.p99 > a.p99 ? b : a), buckets[0]!);
-  // The first bucket of each UTC day carries the date. The one at the very edge would be cut off.
-  const days = buckets.flatMap((b, i) => (i > 1 && i < buckets.length - 2 && b.start.getUTCDate() !== buckets[i - 1]!.start.getUTCDate() ? [{ i, text: day.format(b.start) }] : []));
+  const [from, to] = [buckets[0]!.start.getTime(), buckets.at(-1)!.start.getTime()];
+  const { ticks: moments, daily } = timeTicks(from, to);
+  // A label at the very edge would be cut off.
+  const times = moments.map((at) => ({ left: (100 * (at - from)) / Math.max(1, to - from), text: (daily ? day : hour).format(at) })).filter((t) => t.left > 4 && t.left < 96);
   const ticks = TICKS.filter((t) => t < deepest);
 
   return (
@@ -37,8 +56,9 @@ export function DepthChart({ buckets, height = 300, label, legendClass = "px-4" 
         <div aria-hidden className="num pointer-events-none absolute inset-0 text-xs text-ink">
           <span className="absolute left-2 -translate-y-1/2 rounded-sm bg-paper/90 px-1" style={{ top: surface }}>0 ms</span>
           {ticks.map((t) => <span key={t} className="absolute left-2 -translate-y-1/2 rounded-sm bg-paper/90 px-1" style={{ top: y(t) }}>{formatMs(t)}</span>)}
-          {days.map(({ i, text }, n) => <span key={i} className={`absolute bottom-1.5 -translate-x-1/2 whitespace-nowrap ${n % 2 ? "hidden sm:block" : ""}`} style={{ left: `${(x(i) / WIDTH) * 100}%` }}>{text}</span>)}
+          {times.map(({ left, text }, n) => <span key={text} className={`absolute bottom-1.5 -translate-x-1/2 whitespace-nowrap ${n % 2 ? "hidden sm:block" : ""}`} style={{ left: `${left}%` }}>{text}</span>)}
         </div>
+        <ChartReader label={label} points={buckets.map((b) => ({ title: `${formatUtc(b.start).slice(0, -3)} UTC`, lines: b.events === 0 ? ["No events"] : [`P50 ${formatMs(b.p50)}`, `P95 ${formatMs(b.p95)}`, `P99 ${formatMs(b.p99)}`, `${formatNumber(b.events)} events, ${formatPercent((100 * b.errors) / b.events)} failed`] }))} />
       </div>
       <figcaption className={`mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted ${legendClass}`}>
         <Key color="bg-shallow">P50, half of all requests are faster</Key>

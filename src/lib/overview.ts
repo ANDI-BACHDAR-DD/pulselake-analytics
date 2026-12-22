@@ -1,54 +1,62 @@
-import { asc, desc, eq, sql } from "drizzle-orm";
+import { asc, count, desc, eq, sql } from "drizzle-orm";
 import { asUser, type Tx } from "./db/client";
-import { eventLogs, savedQueries } from "./db/schema";
+import { alertIncidents, eventLogs, savedQueries } from "./db/schema";
+import { RANGES, type RangeKey } from "./ranges";
 import type { LatencyBucket } from "./telemetry/percentile";
 
-export type PartitionStat = { name: string; start: Date | null; projectRows: number; totalBytes: number; brinBytes: number; btreeEstimateBytes: number };
+/** `errors` are 5xx, `refused` are 4xx. What is left succeeded. */
+export type Bucket = LatencyBucket & { refused: number };
+export type EndpointStat = { endpoint: string; events: number; errorRate: number; p50: number; p95: number; p99: number };
 
-/** 42 buckets of 4 hours: 7 days, with enough events in each for a P99 to mean something. */
-const BUCKET_HOURS = 4;
-const BUCKETS = 42;
-
-async function totals(tx: Tx, projectId: string) {
+async function totals(tx: Tx, projectId: string, minutes: number) {
   const [row] = await tx.execute<{ events: number; errors: number; p: number[] | null }>(sql`
     select count(*)::int as events, (count(*) filter (where status_code >= 500))::int as errors,
            percentile_cont(array[0.5, 0.95, 0.99]) within group (order by latency_ms) as p
-    from pulselake.event_logs where project_id = ${projectId} and occurred_at >= now() - interval '7 days'`);
+    from pulselake.event_logs where project_id = ${projectId} and occurred_at >= now() - make_interval(mins => ${minutes}::int)`);
   const [p50 = 0, p95 = 0, p99 = 0] = row?.p ?? [];
   const events = row?.events ?? 0;
   return { events, errorRate: events ? (100 * (row?.errors ?? 0)) / events : 0, p50, p95, p99 };
 }
 
-async function latencyBuckets(tx: Tx, projectId: string): Promise<LatencyBucket[]> {
+async function timeline(tx: Tx, projectId: string, { minutes, bucketMinutes, buckets }: (typeof RANGES)[RangeKey]): Promise<Bucket[]> {
   // generate_series first, so a quiet period shows as an empty bucket instead of closing the gap.
-  const rows = await tx.execute<{ start: string; events: number; errors: number; p: number[] | null }>(sql`
+  const rows = await tx.execute<{ start: string; events: number; errors: number; refused: number; p: number[] | null }>(sql`
     with buckets as (
-      select now() - make_interval(hours => ${BUCKET_HOURS}::int * (${BUCKETS}::int - n)) as start from generate_series(0, ${BUCKETS}::int - 1) n
+      select now() - make_interval(mins => ${bucketMinutes}::int * (${buckets}::int - n)) as start from generate_series(0, ${buckets}::int - 1) n
     )
     select b.start, count(e.id)::int as events, (count(e.id) filter (where e.status_code >= 500))::int as errors,
+           (count(e.id) filter (where e.status_code between 400 and 499))::int as refused,
            percentile_cont(array[0.5, 0.95, 0.99]) within group (order by e.latency_ms) as p
     from buckets b
-    left join pulselake.event_logs e on e.project_id = ${projectId} and e.occurred_at >= now() - interval '7 days'
-      and e.occurred_at >= b.start and e.occurred_at < b.start + make_interval(hours => ${BUCKET_HOURS}::int)
+    left join pulselake.event_logs e on e.project_id = ${projectId} and e.occurred_at >= now() - make_interval(mins => ${minutes}::int)
+      and e.occurred_at >= b.start and e.occurred_at < b.start + make_interval(mins => ${bucketMinutes}::int)
     group by b.start order by b.start`);
-  return rows.map(({ start, events, errors, p }) => ({ start: new Date(start), events, errors, p50: p?.[0] ?? 0, p95: p?.[1] ?? 0, p99: p?.[2] ?? 0 }));
+  return rows.map(({ start, events, errors, refused, p }) => ({ start: new Date(start), events, errors, refused, p50: p?.[0] ?? 0, p95: p?.[1] ?? 0, p99: p?.[2] ?? 0 }));
 }
 
-async function partitions(tx: Tx, projectId: string): Promise<PartitionStat[]> {
-  const rows = await tx.execute<{ partition_name: string; range_start: string | null; project_rows: string; total_bytes: string; brin_bytes: string; btree_estimate_bytes: string }>(
-    sql`select * from pulselake_private.partition_stats(${projectId})`);
-  return rows.map((r) => ({
-    name: r.partition_name, start: r.range_start ? new Date(r.range_start) : null, projectRows: Number(r.project_rows),
-    totalBytes: Number(r.total_bytes), brinBytes: Number(r.brin_bytes), btreeEstimateBytes: Number(r.btree_estimate_bytes),
-  }));
+async function slowest(tx: Tx, projectId: string, minutes: number): Promise<EndpointStat[]> {
+  const rows = await tx.execute<{ endpoint: string; events: number; error_rate: number; p: number[] }>(sql`
+    select endpoint, count(*)::int as events, (100.0 * count(*) filter (where status_code >= 500) / count(*))::float8 as error_rate,
+           percentile_cont(array[0.5, 0.95, 0.99]) within group (order by latency_ms) as p
+    from pulselake.event_logs
+    where project_id = ${projectId} and endpoint is not null and occurred_at >= now() - make_interval(mins => ${minutes}::int)
+    group by endpoint order by percentile_cont(0.95) within group (order by latency_ms) desc, endpoint limit 8`);
+  return rows.map(({ endpoint, events, error_rate, p }) => ({ endpoint, events, errorRate: error_rate, p50: p[0] ?? 0, p95: p[1] ?? 0, p99: p[2] ?? 0 }));
 }
 
 /** Everything the overview shows about one project, read as the signed-in user in one transaction. */
-export const loadOverview = (userId: string, projectId: string) =>
-  asUser(userId, async (tx) => ({
-    totals: await totals(tx, projectId),
-    buckets: await latencyBuckets(tx, projectId),
-    partitions: await partitions(tx, projectId),
-    queries: await tx.select().from(savedQueries).where(eq(savedQueries.projectId, projectId)).orderBy(asc(savedQueries.createdAt)),
-    latest: await tx.select().from(eventLogs).where(eq(eventLogs.projectId, projectId)).orderBy(desc(eventLogs.occurredAt)).limit(12),
-  }));
+export const loadOverview = (userId: string, projectId: string, range: RangeKey) =>
+  asUser(userId, async (tx) => {
+    const period = RANGES[range];
+    return {
+      totals: await totals(tx, projectId, period.minutes),
+      buckets: await timeline(tx, projectId, period),
+      slowest: await slowest(tx, projectId, period.minutes),
+      queries: await tx.select().from(savedQueries).where(eq(savedQueries.projectId, projectId)).orderBy(asc(savedQueries.createdAt)),
+      latest: await tx.select().from(eventLogs).where(eq(eventLogs.projectId, projectId)).orderBy(desc(eventLogs.occurredAt)).limit(8),
+    };
+  });
+
+/** For the number next to "Alerts" in the navigation. */
+export const countFiring = (userId: string, projectId: string): Promise<number> =>
+  asUser(userId, async (tx) => (await tx.select({ n: count() }).from(alertIncidents).where(sql`${alertIncidents.projectId} = ${projectId} and ${alertIncidents.status} = 'FIRING'`))[0]?.n ?? 0);

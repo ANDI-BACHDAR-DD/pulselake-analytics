@@ -3,6 +3,7 @@ import { z } from "zod";
 import { AppError } from "@/lib/errors";
 import { log } from "@/lib/log";
 import { ALLOWED_FUNCTIONS } from "@/lib/sql/guard";
+import { formatSql } from "@/lib/sql/format";
 import type { EventShape } from "@/lib/sql/schema-info";
 
 /** The spec names gemini-2.5-flash, which Google no longer offers to new API keys. GEMINI_MODEL overrides this. */
@@ -68,7 +69,7 @@ export async function questionToSql({ models, question, shape, check, now = new 
     const explanation = answer.explanation.trim().slice(0, 800);
     if (!answer.answerable || !answer.sql.trim()) throw new AppError(422, "NOT_ANSWERABLE", explanation || "This question cannot be answered from the events in this project.");
     try {
-      const sql = await check(answer.sql);
+      const sql = await check(formatSql(answer.sql.trim()));
       log("info", "ai.sql", { attempt, ms: Date.now() - startedAt });
       return { sql, explanation };
     } catch (error) {

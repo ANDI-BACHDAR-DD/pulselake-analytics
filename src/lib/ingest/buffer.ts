@@ -79,16 +79,20 @@ async function read(client: Redis, count: number): Promise<Entry[]> {
 /** Class 22 is a value PostgreSQL cannot represent, 23 one that breaks a rule. Retrying will never help those. */
 const isDataError = (error: unknown) => /^2[23]/.test(pgCode(error) ?? "");
 
+/** `projects` lists who received events, so only their alert rules need checking. */
+export type Flushed = { stored: number; dead: number; projects: string[] };
+
 /**
  * Moves everything that is buffered into PostgreSQL. An entry leaves Redis only after its transaction has committed, so
  * a crash between the two means it is stored again, and storing twice does nothing. For the same reason two flushes may
  * run at once without a lock.
  */
-export async function flushBuffer({ budgetMs = 20_000 }: { budgetMs?: number } = {}): Promise<{ stored: number; dead: number }> {
+export async function flushBuffer({ budgetMs = 20_000 }: { budgetMs?: number } = {}): Promise<Flushed> {
   const client = redis();
   let stored = 0;
   let dead = 0;
-  if (!client) return { stored, dead };
+  const projects = new Set<string>();
+  if (!client) return { stored, dead, projects: [] };
   // Cleared before reading: a batch that arrives from here on schedules its own flush instead of counting on this one.
   await client.del(SCHEDULED);
   const deadline = Date.now() + budgetMs;
@@ -98,12 +102,14 @@ export async function flushBuffer({ budgetMs = 20_000 }: { budgetMs?: number } =
     try {
       stored += await asServer((tx) => insertEvents(tx, entries));
       await acknowledge(client, entries);
+      for (const entry of entries) projects.add(entry.projectId);
     } catch (error) {
       if (!isDataError(error)) throw error;
       // One bad entry must not block the rest forever. Store them one by one and set the bad one aside.
       for (const entry of entries) {
         try {
           stored += await asServer((tx) => insertEvents(tx, [entry]));
+          projects.add(entry.projectId);
         } catch (cause) {
           if (!isDataError(cause)) throw cause;
           log("error", "flush.entry_rejected", { entryId: entry.entryId, projectId: entry.projectId, rows: entry.rows.length, error: cause });
@@ -114,5 +120,5 @@ export async function flushBuffer({ budgetMs = 20_000 }: { budgetMs?: number } =
       }
     }
   }
-  return { stored, dead };
+  return { stored, dead, projects: [...projects] };
 }

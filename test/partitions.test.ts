@@ -104,6 +104,21 @@ describe("retention", () => {
     expect(Number(run?.reclaimed_bytes)).toBeGreaterThan(0);
   });
 
+  it("does not drop a month only to create it again", async () => {
+    // Nobody keeps more than 7 days here, so last month is needed only during the first week of this one.
+    await admin.begin(async (tx) => {
+      await tx`delete from pulselake.projects`;
+      await tx`insert into pulselake.projects (owner_id, name, slug, retention_days) values (${owner}, 'short', 'short-only', 7)`;
+      await tx`select * from pulselake_private.run_retention(false)`;
+      await tx`select pulselake_private.ensure_partitions(2)`;
+      const [again] = await tx`select * from pulselake_private.run_retention(true)`;
+      expect(again).toMatchObject({ dropped_partitions: [] });
+      const [row] = await tx`select pulselake_private.ensure_partitions(2) as created`;
+      expect(row?.created).toBe(0);
+      throw new Error("undo");
+    }).catch((error: Error) => { if (error.message !== "undo") throw error; });
+  });
+
   it("removes a deleted project's events", async () => {
     const id = await createProject(owner);
     await asServer((tx) => insertEvents(tx, [{ projectId: id, rows: [event(new Date())] }]));

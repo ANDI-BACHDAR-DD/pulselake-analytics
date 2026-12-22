@@ -8,7 +8,7 @@ import { MAX_QUESTION_LENGTH, questionToSql, type SqlAnswer } from "@/lib/ai/tex
 import { requireMember } from "@/lib/auth";
 import { asUser } from "@/lib/db/client";
 import { AppError } from "@/lib/errors";
-import { log } from "@/lib/log";
+import { explain } from "@/lib/explain";
 import { requireProject } from "@/lib/projects";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { dryRun } from "@/lib/sql/run";
@@ -18,13 +18,6 @@ import { deleteQuery, execute, saveQuery, type Outcome } from "@/lib/sql/studio"
 /** Server actions are public endpoints. The project id is checked against its owner by everything these call. */
 const uuid = z.uuid();
 const HOUR = 3600;
-
-const explain = (action: string, error: unknown): string => {
-  if (error instanceof AppError) return error.message;
-  if (error instanceof z.ZodError) return error.issues[0]?.message ?? "Check what you entered.";
-  log("error", "action.failed", { action, error });
-  return "Something went wrong on our side. Try again in a moment.";
-};
 
 export async function runSql(projectId: string, sql: string): Promise<Outcome> {
   const { user } = await requireMember("/dashboard/sql");

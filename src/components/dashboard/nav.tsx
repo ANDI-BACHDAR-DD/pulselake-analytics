@@ -4,14 +4,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { selectProject } from "@/app/dashboard/actions";
 
-const LINKS = [{ href: "/dashboard", label: "Overview" }, { href: "/dashboard/sql", label: "SQL Studio" }, { href: "/dashboard/projects", label: "Projects and keys" }];
+const LINKS = [{ href: "/dashboard", label: "Overview" }, { href: "/dashboard/logs", label: "Logs" }, { href: "/dashboard/sql", label: "SQL Studio" }, { href: "/dashboard/alerts", label: "Alerts" }, { href: "/dashboard/storage", label: "Storage" }, { href: "/dashboard/projects", label: "Projects and keys" }];
 
-export function Nav() {
+/** `firing` is the number of open incidents. */
+export function Nav({ firing }: { firing: number }) {
   const path = usePathname();
   return (
     <nav aria-label="Workspace" className="-mb-px flex gap-6 overflow-x-auto">
       {LINKS.map(({ href, label }) => (
-        <Link key={href} href={href} aria-current={path === href ? "page" : undefined} className="border-b-2 border-transparent py-2.5 font-medium whitespace-nowrap text-muted hover:text-ink aria-[current=page]:border-action aria-[current=page]:text-ink">{label}</Link>
+        <Link key={href} href={href} aria-current={path === href ? "page" : undefined} className="border-b-2 border-transparent py-2.5 font-medium whitespace-nowrap text-muted hover:text-ink aria-[current=page]:border-action aria-[current=page]:text-ink">
+          {label}
+          {href === "/dashboard/alerts" && firing > 0 && <span className="num ml-1.5 rounded-full bg-buoy px-2 py-0.5 text-xs font-bold text-white">{firing}<span className="sr-only"> firing</span></span>}
+        </Link>
       ))}
     </nav>
   );

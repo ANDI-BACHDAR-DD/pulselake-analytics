@@ -209,7 +209,7 @@ describe("flushing the buffer", () => {
     const rows = [event(now()), event(now())];
     await admit(client, project, rows);
     await store(project, rows);
-    expect(await flushBuffer()).toEqual({ stored: 0, dead: 0 });
+    expect(await flushBuffer()).toMatchObject({ stored: 0, dead: 0 });
     expect(await countEvents(project)).toBe(2);
   });
 
@@ -218,7 +218,7 @@ describe("flushing the buffer", () => {
     await admit(client, project, [event(now())]);
     await admit(client, project, [event(now(), { status_code: 9 })]);
     await admit(client, project, [event(now())]);
-    expect(await flushBuffer()).toEqual({ stored: 2, dead: 1 });
+    expect(await flushBuffer()).toMatchObject({ stored: 2, dead: 1 });
     quiet.mockRestore();
     expect([await client.xlen("pulselake:events"), await client.xlen("pulselake:events:dead")]).toEqual([0, 1]);
   });
@@ -226,7 +226,7 @@ describe("flushing the buffer", () => {
   it("drops events of a project deleted while they waited", async () => {
     await admit(client, project, [event(now())]);
     await asServer((tx) => tx.delete(projects).where(eq(projects.id, project)));
-    expect(await flushBuffer()).toEqual({ stored: 0, dead: 0 });
+    expect(await flushBuffer()).toMatchObject({ stored: 0, dead: 0 });
     expect(await countEvents(project)).toBe(0);
   });
 });
@@ -250,6 +250,6 @@ describe("flush worker", () => {
     const quiet = vi.spyOn(console, "info").mockImplementation(() => {});
     const response = await call(await sign("sig_current"));
     quiet.mockRestore();
-    expect(await response.json()).toEqual({ ok: true, stored: 1, dead: 0 });
+    expect(await response.json()).toMatchObject({ ok: true, stored: 1, dead: 0, opened: 0 });
   });
 });

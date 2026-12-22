@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { chartable, formatTime, MAX_BARS, points, suggestChart, timeTicks } from "@/lib/sql/chart";
 import { toCsv, toJson } from "@/lib/sql/export";
+import { PRESET_QUERIES } from "@/lib/demo/data";
+import { formatSql } from "@/lib/sql/format";
 import { lineAt } from "@/lib/sql/studio";
 import type { Cell, Column, ColumnKind } from "@/lib/sql/types";
 
@@ -56,4 +58,23 @@ describe("export", () => {
 it("points at the line on screen, counting blank lines above the query", () => {
   expect(lineAt("\n\nselect 1,\n  nope", 13)).toBe(4);
   expect(lineAt("select nope", 8)).toBe(1);
+});
+
+describe("formatting a query the AI wrote on one line", () => {
+  const words = (sql: string) => sql.replace(/\s+/g, "");
+  it("breaks at clauses and columns, but not inside strings or function calls", () => {
+    const sql = "SELECT metadata->>'region' AS region, round(100.0 * count(*) FILTER (WHERE status_code >= 500) / count(*), 1) AS rate FROM event_logs LEFT JOIN x USING (id) WHERE note = 'from a, where b' GROUP BY 1 ORDER BY rate DESC";
+    expect(formatSql(sql).split("\n")).toEqual([
+      "SELECT metadata->>'region' AS region,", "       round(100.0 * count(*) FILTER (WHERE status_code >= 500) / count(*), 1) AS rate",
+      "FROM event_logs", "LEFT JOIN x USING (id)", "WHERE note = 'from a, where b'", "GROUP BY 1", "ORDER BY rate DESC",
+    ]);
+  });
+  it("indents subqueries and changes nothing but white space", () => {
+    const sql = "WITH a AS (SELECT service, count(*) AS n FROM event_logs GROUP BY service) SELECT a.service, (SELECT max(n) FROM a) AS top, extract(hour FROM now()) AS h FROM a WHERE EXISTS (SELECT 1 FROM a) LIMIT 5";
+    const formatted = formatSql(sql);
+    expect(words(formatted)).toBe(words(sql));
+    expect(formatted).toContain("WITH a AS (\n  SELECT service,\n         count(*) AS n\n  FROM event_logs");
+    expect(formatted).toContain("\n       extract(hour FROM now()) AS h\nFROM a");
+    for (const { sqlQuery } of PRESET_QUERIES) expect(formatSql(sqlQuery)).toBe(sqlQuery);
+  });
 });

@@ -5,26 +5,21 @@ import { revalidatePath } from "next/cache";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { evaluateAlerts } from "@/lib/alerts/evaluate";
 import { requireMember } from "@/lib/auth";
 import { asUser } from "@/lib/db/client";
-import { AppError } from "@/lib/errors";
+import { explain } from "@/lib/explain";
 import { toRow } from "@/lib/events";
 import { fieldErrors, type FormState } from "@/lib/form";
 import { acceptEvents } from "@/lib/ingest/accept";
 import { flushBuffer } from "@/lib/ingest/buffer";
 import { batchSchema } from "@/lib/ingest/schema";
-import { log } from "@/lib/log";
 import { addKey, createProject, PROJECT_COOKIE, requireProject, revokeKey } from "@/lib/projects";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { generateSpike } from "@/lib/telemetry/generate";
 
 /** Server actions are public endpoints: each one checks the session, then works through row-level security. */
 const uuid = z.uuid();
-const explain = (action: string, error: unknown): string => {
-  if (error instanceof AppError) return error.message;
-  log("error", "action.failed", { action, error });
-  return "Something went wrong on our side. Try again in a moment.";
-};
 const remember = async (projectId: string) =>
   (await cookies()).set(PROJECT_COOKIE, projectId, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/dashboard", maxAge: 60 * 60 * 24 * 365 });
 
@@ -74,7 +69,7 @@ export async function revokeKeyAction(keyId: string): Promise<void> {
   revalidatePath("/dashboard/projects");
 }
 
-export type SpikeState = { error?: string; result?: { stored: number; ms: number; p99: number; errorRate: number } };
+export type SpikeState = { error?: string; result?: { stored: number; ms: number; p99: number; errorRate: number; opened: number } };
 /** F-06. The same path as real traffic: validation limits, token bucket, Redis buffer, bulk insert. */
 export async function simulateSpike(_: SpikeState, form: FormData): Promise<SpikeState> {
   const { user } = await requireMember();
@@ -92,8 +87,9 @@ export async function simulateSpike(_: SpikeState, form: FormData): Promise<Spik
       select percentile_cont(0.99) within group (order by latency_ms) as p99,
              (100.0 * count(*) filter (where status_code >= 500) / count(*))::float as error_rate
       from pulselake.event_logs where project_id = ${projectId.data} and occurred_at >= now() - interval '5 minutes'`));
-    revalidatePath("/dashboard");
-    return { result: { stored: receipt.accepted, ms, p99: recent?.p99 ?? 0, errorRate: recent?.error_rate ?? 0 } };
+    const { opened } = await evaluateAlerts({ projectIds: [projectId.data] });
+    revalidatePath("/dashboard", "layout");
+    return { result: { stored: receipt.accepted, ms, p99: recent?.p99 ?? 0, errorRate: recent?.error_rate ?? 0, opened } };
   } catch (error) {
     return { error: explain("simulateSpike", error) };
   }
@@ -109,7 +105,8 @@ export async function importEvents(projectId: string, events: unknown): Promise<
     if (!parsed.success) return { ok: false, error: "Some rows are not valid. Reload the page and choose the file again." };
     const receipt = await acceptEvents(project.id, parsed.data);
     if (receipt.path === "buffer") await flushBuffer();
-    revalidatePath("/dashboard");
+    await evaluateAlerts({ projectIds: [project.id] });
+    revalidatePath("/dashboard", "layout");
     return { ok: true, stored: receipt.accepted };
   } catch (error) {
     return { ok: false, error: explain("importEvents", error) };

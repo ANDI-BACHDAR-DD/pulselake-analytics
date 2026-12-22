@@ -108,3 +108,6 @@ PulseLake is a multi-tenant Cloud Observability and Serverless SQL Analytics pla
 - SQL Studio (phase 3) has two layers: `src/lib/sql/guard.ts` (allowlist over the AST, for clear messages) and the `pulselake_reader` role in `0005_sql_sandbox.sql` (the real boundary). Nothing a query can change with `set_config()` may decide what it can read, and the sandbox transaction is never committed.
 - To allow another SQL function, add it to `FUNCTIONS` in `guard.ts` only if it cannot sleep, change settings, run SQL from a string or build huge values from small input.
 - AI uses `gemini-3.6-flash` with a fallback model; its SQL goes through the same guard and sandbox as typed SQL.
+- Alerts (phase 4) are evaluated by one SQL statement in `src/lib/alerts/evaluate.ts`: after a flush, after the simulator and importer, when the alerts page opens, and every ten minutes through QStash. Change rules there, not in the callers.
+- `ensureSchedules()` in `src/lib/qstash.ts` creates the QStash jobs from the running app. After changing a schedule, raise the version in `SCHEDULES_KEY`.
+- Log filters live in `src/lib/logs-filter.ts`, which client components may import. `src/lib/logs.ts` touches the database and may not be.

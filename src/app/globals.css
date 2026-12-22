@@ -20,6 +20,8 @@
   --color-action: #0b5a73;
   --color-action-dark: #08455a;
   --color-action-soft: #d7eaee;
+  /* Requests we refused (4xx). Checked against middle and buoy for colour-blind readers. */
+  --color-refused: #7a5ea8;
   /* A marker buoy: failures and nothing else. */
   --color-buoy: #c93a14;
   --color-buoy-soft: #fdeae4;

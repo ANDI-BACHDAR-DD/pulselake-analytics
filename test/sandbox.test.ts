@@ -114,7 +114,8 @@ describe("what the database refuses by itself, without the parser", () => {
   it("leaves no trace on the connection or in the table", async () => {
     const settings = () => asServer((tx) => tx.execute(query`select current_setting('statement_timeout') as t, current_setting('search_path') as p, current_setting('transaction_read_only') as r, current_setting('app.user_id', true) as u, current_user::text as me`));
     // Enough parallel requests to touch every pooled connection.
-    await Promise.all(Array.from({ length: 12 }, () => raw(`select set_config('statement_timeout', '1ms', false), set_config('search_path', 'evil', false), set_config('default_transaction_read_only', 'on', false), set_config('app.user_id', '${ben}', false)`)));
+    // allSettled: with a limit of 1 ms, a query on a busy machine may stop itself. What matters is the next user of the connection.
+    await Promise.allSettled(Array.from({ length: 12 }, () => raw(`select set_config('statement_timeout', '1ms', false), set_config('search_path', 'evil', false), set_config('default_transaction_read_only', 'on', false), set_config('app.user_id', '${ben}', false)`)));
     for (const [row] of await Promise.all(Array.from({ length: 12 }, settings))) expect(row).toMatchObject({ t: "0", r: "off", me: "pulselake_app" });
     for (const [row] of await Promise.all(Array.from({ length: 12 }, settings))) { expect(row!.p).not.toBe("evil"); expect(row!.u ?? "").toBe(""); }
     expect(await admin`select * from pulselake_private.sandbox_sessions`).toHaveLength(0);
