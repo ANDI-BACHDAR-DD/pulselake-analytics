@@ -2,7 +2,7 @@ import "server-only";
 import { eq, sql } from "drizzle-orm";
 import { asServer } from "@/lib/db/client";
 import { profiles, projects, savedQueries } from "@/lib/db/schema";
-import { insertEvents } from "@/lib/events";
+import { insertEvents, toRow } from "@/lib/events";
 import { generateTraffic } from "@/lib/telemetry/generate";
 import { DEMO_OWNER, DEMO_PROJECT, PRESET_QUERIES } from "./data";
 
@@ -22,7 +22,7 @@ export async function seedDemo({ ownerId, olderThanHours, now = new Date() }: { 
     // Keys, queries and alerts go with their project (on delete cascade), its events through a trigger.
     await tx.delete(projects).where(eq(projects.ownerId, ownerId));
     await tx.insert(projects).values({ ...DEMO_PROJECT, ownerId });
-    await insertEvents(tx, DEMO_PROJECT.id, generateTraffic({ now }).events);
+    await insertEvents(tx, [{ projectId: DEMO_PROJECT.id, rows: generateTraffic({ now }).events.map(toRow) }]);
     // Spaced a second apart, so they are listed in this order.
     await tx.insert(savedQueries).values(PRESET_QUERIES.map((q, i) => ({ ...q, projectId: DEMO_PROJECT.id, createdAt: new Date(now.getTime() + i * 1000) })));
     await tx.update(profiles).set({ demoSeededAt: now, fullName: DEMO_OWNER }).where(eq(profiles.id, ownerId));

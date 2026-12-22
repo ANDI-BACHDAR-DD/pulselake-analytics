@@ -18,7 +18,7 @@ beforeAll(async () => {
   ben = (await signUp("Ben")).id;
   anasProject = await createProject(ana);
   await asServer(async (tx) => {
-    await insertEvents(tx, anasProject, [event(new Date()), event(new Date())]);
+    await insertEvents(tx, [{ projectId: anasProject, rows: [event(new Date()), event(new Date())] }]);
     await tx.insert(savedQueries).values({ projectId: anasProject, title: "q", sqlQuery: "select 1" });
     await tx.insert(apiKeys).values({ projectId: anasProject, name: "ci", keyPrefix: "pl_live_abcd", keyHash: hash("ana") });
     const [rule] = await tx.insert(alertRules).values({ projectId: anasProject, name: "errors", metric: "ERROR_RATE_PERCENT", threshold: 5 }).returning();
@@ -73,7 +73,7 @@ describe("what a signed-in person may not do", () => {
     expect(await failsWith(asUser(ana, (tx) => tx.select().from(apiKeys)))).toBe(DENIED);
   });
   it("cannot write, change or delete events, or change incidents", async () => {
-    expect(await failsWith(asUser(ana, (tx) => insertEvents(tx, anasProject, [event(new Date())])))).toBe(DENIED);
+    expect(await failsWith(asUser(ana, (tx) => insertEvents(tx, [{ projectId: anasProject, rows: [event(new Date())] }])))).toBe(DENIED);
     expect(await failsWith(asUser(ana, (tx) => tx.delete(eventLogs)))).toBe(DENIED);
     expect(await failsWith(asUser(ana, (tx) => tx.update(alertIncidents).set({ observedValue: 0 })))).toBe(DENIED);
   });

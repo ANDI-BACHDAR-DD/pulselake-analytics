@@ -19,8 +19,7 @@ afterAll(() => admin.end());
 
 describe("demo workspace", () => {
   it("matches what the generator produced, percentiles included", async () => {
-    const overview = (await loadOverview(demo))!;
-    expect(overview.project.name).toBe(DEMO_PROJECT.name);
+    const overview = await loadOverview(demo, DEMO_PROJECT.id);
     expect(overview.queries.map((q) => q.title)).toEqual(PRESET_QUERIES.map((q) => q.title));
     // Events keep ageing out of the 7-day window while the test runs, so at most a few are missing.
     expect(overview.totals.events).toBeGreaterThan(2_480);
@@ -53,13 +52,13 @@ describe("demo workspace", () => {
   it("is left alone while fresh, and rebuilt without visitors' changes when old", async () => {
     await asUser(demo, (tx) => tx.insert(savedQueries).values({ projectId: DEMO_PROJECT.id, title: "Visitor's query", sqlQuery: "select 1" }));
     expect(await seedDemo({ ownerId: demo, olderThanHours: 6 })).toBe(false);
-    expect((await loadOverview(demo))!.queries).toHaveLength(6);
+    expect((await loadOverview(demo, DEMO_PROJECT.id)).queries).toHaveLength(6);
 
     await asServer((tx) => tx.update(profiles).set({ demoSeededAt: new Date(Date.now() - 7 * 3_600_000) }).where(eq(profiles.id, demo)));
     // Two visitors at once share one rebuild.
     const results = await Promise.all([seedDemo({ ownerId: demo, olderThanHours: 6 }), seedDemo({ ownerId: demo, olderThanHours: 6 })]);
     expect(results.sort()).toEqual([false, true]);
-    expect((await loadOverview(demo))!.queries).toHaveLength(5);
+    expect((await loadOverview(demo, DEMO_PROJECT.id)).queries).toHaveLength(5);
     const [count] = await admin`select count(*)::int as n from pulselake.event_logs where project_id = ${DEMO_PROJECT.id}`;
     expect(count?.n).toBe(2_500);
   });

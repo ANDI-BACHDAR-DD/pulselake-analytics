@@ -33,7 +33,7 @@ describe("partitions", () => {
   it("routes an event to its month", async () => {
     const id = await createProject(owner);
     const at = new Date();
-    await asServer((tx) => insertEvents(tx, id, [event(at)]));
+    await asServer((tx) => insertEvents(tx, [{ projectId: id, rows: [event(at)] }]));
     expect(await partitionOf(id)).toEqual([monthName(at)]);
   });
 
@@ -47,7 +47,7 @@ describe("partitions", () => {
   it("catches an event outside every month, then moves it when that month gets a partition", async () => {
     const id = await createProject(owner);
     const at = new Date(Date.UTC(2031, 4, 15));
-    await asServer((tx) => insertEvents(tx, id, [event(at)]));
+    await asServer((tx) => insertEvents(tx, [{ projectId: id, rows: [event(at)] }]));
     expect(await partitionOf(id)).toEqual(["event_logs_default"]);
     await admin`select pulselake_private.create_month_partition('2031-05-20')`;
     expect(await partitionOf(id)).toEqual(["event_logs_2031_05"]);
@@ -67,7 +67,7 @@ describe("partitions", () => {
 describe("partition_stats", () => {
   it("counts only the caller's events and refuses other people's projects", async () => {
     const id = await createProject(owner);
-    await asServer((tx) => insertEvents(tx, id, [event(new Date()), event(new Date())]));
+    await asServer((tx) => insertEvents(tx, [{ projectId: id, rows: [event(new Date()), event(new Date())] }]));
     const stats = (user: string) => asUser(user, (tx) => tx.execute<{ project_rows: string; total_rows: string; brin_bytes: string }>(sql`select * from pulselake_private.partition_stats(${id})`));
     const rows = await stats(owner);
     expect(rows.reduce((sum, r) => sum + Number(r.project_rows), 0)).toBe(2);
@@ -83,8 +83,8 @@ describe("retention", () => {
     const old = new Date(Date.UTC(2025, 0, 10));
     await admin`select pulselake_private.create_month_partition('2025-01-01')`;
     await asServer(async (tx) => {
-      await insertEvents(tx, long, [event(old), event(old), event(daysAgo(20)), event(daysAgo(1))]);
-      await insertEvents(tx, short, [event(daysAgo(20)), event(daysAgo(1))]);
+      await insertEvents(tx, [{ projectId: long, rows: [event(old), event(old), event(daysAgo(20)), event(daysAgo(1))] }]);
+      await insertEvents(tx, [{ projectId: short, rows: [event(daysAgo(20)), event(daysAgo(1))] }]);
     });
 
     const plan = await retention(true);
@@ -106,7 +106,7 @@ describe("retention", () => {
 
   it("removes a deleted project's events", async () => {
     const id = await createProject(owner);
-    await asServer((tx) => insertEvents(tx, id, [event(new Date())]));
+    await asServer((tx) => insertEvents(tx, [{ projectId: id, rows: [event(new Date())] }]));
     await asUser(owner, (tx) => tx.delete(projects).where(eq(projects.id, id)));
     expect(await partitionOf(id)).toEqual([]);
     expect(await partitionOf(project)).toEqual([]);

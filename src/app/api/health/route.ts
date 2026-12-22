@@ -10,9 +10,9 @@ export async function GET() {
   const config = (() => {
     try {
       const e = env();
-      return { env: "ok" as const, demo: !!e.DEMO_PASSWORD };
+      return { env: "ok" as const, demo: !!e.DEMO_PASSWORD, buffer: !!(e.UPSTASH_REDIS_REST_URL && e.UPSTASH_REDIS_REST_TOKEN), queue: !!(e.QSTASH_TOKEN && e.QSTASH_CURRENT_SIGNING_KEY && e.QSTASH_NEXT_SIGNING_KEY) };
     } catch {
-      return { env: "missing" as const, demo: false };
+      return { env: "missing" as const, demo: false, buffer: false, queue: false };
     }
   })();
   let database: "ok" | string = "skipped";

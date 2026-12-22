@@ -1,0 +1,401 @@
+timestamp,event,service,endpoint,status,latency_ms,user_id,device,region,search_query,product_id,amount_cents
+2026-06-03T18:41:26.446Z,product_viewed,catalog-service,GET /api/products/:id,200,36,usr_pvqf702j,mobile,eu-west-1,,sku_134,
+2026-06-03T18:41:30.576Z,cart_item_added,cart-service,POST /api/cart/items,201,106,usr_pvqf702j,mobile,eu-west-1,,,
+2026-06-04T02:00:18.013Z,search_performed,search-service,GET /api/search,200,271,usr_auqlblpk,mobile,eu-west-1,merino socks,,
+2026-06-04T02:01:06.406Z,product_viewed,catalog-service,GET /api/products/:id,200,41,usr_auqlblpk,mobile,eu-west-1,,sku_109,
+2026-06-04T02:01:43.389Z,product_viewed,catalog-service,GET /api/products/:id,200,49,usr_auqlblpk,mobile,eu-west-1,,sku_139,
+2026-06-04T02:02:09.202Z,cart_item_added,cart-service,POST /api/cart/items,201,52,usr_auqlblpk,mobile,eu-west-1,,,
+2026-06-04T02:02:18.299Z,checkout_started,checkout-service,POST /api/checkout,200,253,usr_auqlblpk,mobile,eu-west-1,,,20777
+2026-06-04T02:34:36.324Z,user_signed_in,auth-service,POST /api/auth/login,200,149,usr_1sa0zqmn,mobile,eu-west-1,,,
+2026-06-04T02:35:11.931Z,product_viewed,catalog-service,GET /api/products/:id,200,52,usr_1sa0zqmn,mobile,eu-west-1,,sku_161,
+2026-06-04T02:35:34.962Z,product_viewed,catalog-service,GET /api/products/:id,200,38,usr_1sa0zqmn,mobile,eu-west-1,,sku_144,
+2026-06-04T06:35:48.558Z,product_viewed,catalog-service,GET /api/products/:id,200,160,usr_e8i3i0pz,mobile,eu-west-1,,sku_107,
+2026-06-04T06:35:53.820Z,product_viewed,catalog-service,GET /api/products/:id,200,30,usr_e8i3i0pz,mobile,eu-west-1,,sku_137,
+2026-06-04T06:36:44.271Z,product_viewed,catalog-service,GET /api/products/:id,200,89,usr_e8i3i0pz,mobile,eu-west-1,,sku_100,
+2026-06-04T06:37:30.025Z,cart_item_added,cart-service,POST /api/cart/items,201,39,usr_e8i3i0pz,mobile,eu-west-1,,,
+2026-06-04T09:58:48.299Z,user_signed_in,auth-service,POST /api/auth/login,200,108,usr_m4qjqduk,desktop,ap-southeast-1,,,
+2026-06-04T09:59:06.983Z,search_performed,search-service,GET /api/search,200,118,usr_m4qjqduk,desktop,ap-southeast-1,running vest,,
+2026-06-04T09:59:31.491Z,product_viewed,catalog-service,GET /api/products/:id,200,32,usr_m4qjqduk,desktop,ap-southeast-1,,sku_140,
+2026-06-04T10:00:20.699Z,product_viewed,catalog-service,GET /api/products/:id,200,32,usr_m4qjqduk,desktop,ap-southeast-1,,sku_126,
+2026-06-04T10:00:39.151Z,product_viewed,catalog-service,GET /api/products/:id,200,70,usr_m4qjqduk,desktop,ap-southeast-1,,sku_126,
+2026-06-04T10:01:13.668Z,cart_item_added,cart-service,POST /api/cart/items,201,81,usr_m4qjqduk,desktop,ap-southeast-1,,,
+2026-06-04T10:07:25.030Z,search_performed,search-service,GET /api/search,200,281,usr_6czg1pql,mobile,ap-southeast-1,hydration flask,,
+2026-06-04T10:07:49.913Z,product_viewed,catalog-service,GET /api/products/:id,200,43,usr_6czg1pql,mobile,ap-southeast-1,,sku_163,
+2026-06-04T10:08:40.840Z,product_viewed,catalog-service,GET /api/products/:id,200,55,usr_6czg1pql,mobile,ap-southeast-1,,sku_116,
+2026-06-04T10:09:21.139Z,product_viewed,catalog-service,GET /api/products/:id,200,36,usr_6czg1pql,mobile,ap-southeast-1,,sku_150,
+2026-06-04T11:18:18.255Z,search_performed,search-service,GET /api/search,200,207,usr_lwwnru3j,mobile,eu-west-1,running vest,,
+2026-06-04T11:18:44.313Z,product_viewed,catalog-service,GET /api/products/:id,200,38,usr_lwwnru3j,mobile,eu-west-1,,sku_133,
+2026-06-04T11:19:05.584Z,user_signed_in,auth-service,POST /api/auth/login,401,209,usr_h7rjlxmq,mobile,ap-southeast-1,,,
+2026-06-04T11:19:05.606Z,product_viewed,catalog-service,GET /api/products/:id,200,47,usr_lwwnru3j,mobile,eu-west-1,,sku_155,
+2026-06-04T11:19:13.011Z,cart_item_added,cart-service,POST /api/cart/items,201,36,usr_lwwnru3j,mobile,eu-west-1,,,
+2026-06-04T11:20:00.229Z,product_viewed,catalog-service,GET /api/products/:id,200,44,usr_h7rjlxmq,mobile,ap-southeast-1,,sku_106,
+2026-06-04T11:40:46.063Z,product_viewed,catalog-service,GET /api/products/:id,200,53,usr_wphjalvb,tablet,us-east-1,,sku_174,
+2026-06-04T12:09:34.714Z,product_viewed,catalog-service,GET /api/products/:id,200,42,usr_f45yihp0,mobile,eu-west-1,,sku_169,
+2026-06-04T12:09:39.438Z,product_viewed,catalog-service,GET /api/products/:id,200,23,usr_f45yihp0,mobile,eu-west-1,,sku_142,
+2026-06-04T12:09:58.984Z,product_viewed,catalog-service,GET /api/products/:id,200,35,usr_f45yihp0,mobile,eu-west-1,,sku_102,
+2026-06-04T12:46:07.098Z,search_performed,search-service,GET /api/search,200,113,usr_pvyocrbn,desktop,us-east-1,headlamp,,
+2026-06-04T12:46:53.113Z,product_viewed,catalog-service,GET /api/products/:id,200,90,usr_pvyocrbn,desktop,us-east-1,,sku_149,
+2026-06-04T12:47:10.626Z,cart_item_added,cart-service,POST /api/cart/items,201,76,usr_pvyocrbn,desktop,us-east-1,,,
+2026-06-04T12:47:15.940Z,checkout_started,checkout-service,POST /api/checkout,200,261,usr_pvyocrbn,desktop,us-east-1,,,7673
+2026-06-04T12:47:26.446Z,payment_submitted,payment-service,POST /api/payments,200,525,usr_pvyocrbn,desktop,us-east-1,,,7673
+2026-06-04T12:48:17.883Z,order_completed,order-service,POST /api/orders,201,186,usr_pvyocrbn,desktop,us-east-1,,,7673
+2026-06-04T13:43:23.140Z,product_viewed,catalog-service,GET /api/products/:id,200,38,usr_fntvj0l5,mobile,us-east-1,,sku_177,
+2026-06-04T13:43:47.939Z,product_viewed,catalog-service,GET /api/products/:id,200,45,usr_fntvj0l5,mobile,us-east-1,,sku_115,
+2026-06-04T13:44:21.313Z,cart_item_added,cart-service,POST /api/cart/items,201,53,usr_fntvj0l5,mobile,us-east-1,,,
+2026-06-04T13:45:14.460Z,checkout_started,checkout-service,POST /api/checkout,200,414,usr_fntvj0l5,mobile,us-east-1,,,20737
+2026-06-04T13:45:39.371Z,payment_submitted,payment-service,POST /api/payments,200,581,usr_fntvj0l5,mobile,us-east-1,,,20737
+2026-06-04T13:46:30.049Z,order_completed,order-service,POST /api/orders,201,98,usr_fntvj0l5,mobile,us-east-1,,,20737
+2026-06-04T15:02:28.593Z,user_signed_in,auth-service,POST /api/auth/login,200,192,usr_ajis3avv,desktop,eu-west-1,,,
+2026-06-04T15:03:02.355Z,product_viewed,catalog-service,GET /api/products/:id,200,30,usr_ajis3avv,desktop,eu-west-1,,sku_153,
+2026-06-04T15:16:59.574Z,product_viewed,catalog-service,GET /api/products/:id,200,31,usr_s328701r,desktop,ap-southeast-1,,sku_126,
+2026-06-04T15:17:34.862Z,product_viewed,catalog-service,GET /api/products/:id,200,98,usr_s328701r,desktop,ap-southeast-1,,sku_151,
+2026-06-04T15:29:17.502Z,user_signed_in,auth-service,POST /api/auth/login,200,91,usr_c9wd667r,tablet,ap-southeast-1,,,
+2026-06-04T15:29:38.867Z,search_performed,search-service,GET /api/search,200,204,usr_c9wd667r,tablet,ap-southeast-1,trail shoes,,
+2026-06-04T15:29:51.067Z,product_viewed,catalog-service,GET /api/products/:id,200,70,usr_c9wd667r,tablet,ap-southeast-1,,sku_148,
+2026-06-04T15:30:43.736Z,product_viewed,catalog-service,GET /api/products/:id,200,44,usr_c9wd667r,tablet,ap-southeast-1,,sku_117,
+2026-06-04T15:31:16.005Z,cart_item_added,cart-service,POST /api/cart/items,201,95,usr_c9wd667r,tablet,ap-southeast-1,,,
+2026-06-04T15:32:10.561Z,checkout_started,checkout-service,POST /api/checkout,200,318,usr_c9wd667r,tablet,ap-southeast-1,,,24488
+2026-06-04T15:32:39.207Z,payment_submitted,payment-service,POST /api/payments,200,732,usr_c9wd667r,tablet,ap-southeast-1,,,24488
+2026-06-04T15:33:22.855Z,order_completed,order-service,POST /api/orders,201,120,usr_c9wd667r,tablet,ap-southeast-1,,,24488
+2026-06-04T15:51:54.961Z,user_signed_in,auth-service,POST /api/auth/login,200,129,usr_5xtd8zdz,mobile,ap-southeast-1,,,
+2026-06-04T15:52:35.567Z,product_viewed,catalog-service,GET /api/products/:id,200,37,usr_5xtd8zdz,mobile,ap-southeast-1,,sku_144,
+2026-06-04T15:53:29.545Z,product_viewed,catalog-service,GET /api/products/:id,200,33,usr_5xtd8zdz,mobile,ap-southeast-1,,sku_151,
+2026-06-04T15:53:41.276Z,product_viewed,catalog-service,GET /api/products/:id,200,47,usr_5xtd8zdz,mobile,ap-southeast-1,,sku_151,
+2026-06-04T16:07:30.861Z,product_viewed,catalog-service,GET /api/products/:id,200,104,usr_w81h4z2a,desktop,us-east-1,,sku_103,
+2026-06-04T16:14:30.300Z,search_performed,search-service,GET /api/search,200,202,usr_r5cu1ch8,mobile,us-east-1,hydration flask,,
+2026-06-04T16:15:08.636Z,user_signed_in,auth-service,POST /api/auth/login,200,91,usr_hs1n17bo,mobile,ap-southeast-1,,,
+2026-06-04T16:15:12.649Z,product_viewed,catalog-service,GET /api/products/:id,200,67,usr_r5cu1ch8,mobile,us-east-1,,sku_136,
+2026-06-04T16:15:51.456Z,search_performed,search-service,GET /api/search,200,141,usr_hs1n17bo,mobile,ap-southeast-1,trail shoes,,
+2026-06-04T16:16:05.284Z,product_viewed,catalog-service,GET /api/products/:id,200,12,usr_r5cu1ch8,mobile,us-east-1,,sku_115,
+2026-06-04T16:16:32.149Z,product_viewed,catalog-service,GET /api/products/:id,200,35,usr_hs1n17bo,mobile,ap-southeast-1,,sku_171,
+2026-06-04T16:16:42.391Z,product_viewed,catalog-service,GET /api/products/:id,200,31,usr_hs1n17bo,mobile,ap-southeast-1,,sku_133,
+2026-06-04T16:17:08.097Z,product_viewed,catalog-service,GET /api/products/:id,200,45,usr_hs1n17bo,mobile,ap-southeast-1,,sku_107,
+2026-06-04T16:37:17.173Z,search_performed,search-service,GET /api/search,200,111,usr_kiuz60ts,mobile,us-east-1,running vest,,
+2026-06-04T16:37:53.015Z,product_viewed,catalog-service,GET /api/products/:id,200,79,usr_kiuz60ts,mobile,us-east-1,,sku_178,
+2026-06-04T17:22:30.908Z,product_viewed,catalog-service,GET /api/products/:id,200,65,usr_7q5i7tyk,desktop,eu-west-1,,sku_134,
+2026-06-04T17:23:18.578Z,product_viewed,catalog-service,GET /api/products/:id,200,50,usr_7q5i7tyk,desktop,eu-west-1,,sku_118,
+2026-06-04T17:24:05.728Z,product_viewed,catalog-service,GET /api/products/:id,200,82,usr_7q5i7tyk,desktop,eu-west-1,,sku_135,
+2026-06-04T17:24:58.431Z,cart_item_added,cart-service,POST /api/cart/items,201,77,usr_7q5i7tyk,desktop,eu-west-1,,,
+2026-06-04T17:40:49.895Z,product_viewed,catalog-service,GET /api/products/:id,200,35,usr_lzwabka0,mobile,eu-west-1,,sku_164,
+2026-06-04T17:41:18.499Z,product_viewed,catalog-service,GET /api/products/:id,200,31,usr_lzwabka0,mobile,eu-west-1,,sku_112,
+2026-06-04T17:41:37.667Z,product_viewed,catalog-service,GET /api/products/:id,200,60,usr_lzwabka0,mobile,eu-west-1,,sku_143,
+2026-06-04T17:42:20.614Z,cart_item_added,cart-service,POST /api/cart/items,201,50,usr_lzwabka0,mobile,eu-west-1,,,
+2026-06-04T18:42:26.459Z,product_viewed,catalog-service,GET /api/products/:id,200,30,usr_y2k4rjw8,mobile,eu-west-1,,sku_174,
+2026-06-04T19:15:16.216Z,search_performed,search-service,GET /api/search,200,139,usr_fc6focrv,desktop,ap-southeast-1,trail shoes,,
+2026-06-04T19:15:48.992Z,product_viewed,catalog-service,GET /api/products/:id,200,57,usr_fc6focrv,desktop,ap-southeast-1,,sku_178,
+2026-06-04T19:16:30.431Z,cart_item_added,cart-service,POST /api/cart/items,201,78,usr_fc6focrv,desktop,ap-southeast-1,,,
+2026-06-04T19:16:44.481Z,checkout_started,checkout-service,POST /api/checkout,200,171,usr_fc6focrv,desktop,ap-southeast-1,,,4018
+2026-06-04T19:17:29.378Z,payment_submitted,payment-service,POST /api/payments,200,828,usr_fc6focrv,desktop,ap-southeast-1,,,4018
+2026-06-04T19:18:00.178Z,order_completed,order-service,POST /api/orders,201,75,usr_fc6focrv,desktop,ap-southeast-1,,,4018
+2026-06-04T19:31:04.864Z,search_performed,search-service,GET /api/search,200,149,usr_yx3gcwsg,mobile,ap-southeast-1,rain jacket,,
+2026-06-04T19:31:48.813Z,product_viewed,catalog-service,GET /api/products/:id,200,29,usr_yx3gcwsg,mobile,ap-southeast-1,,sku_146,
+2026-06-04T19:32:12.820Z,product_viewed,catalog-service,GET /api/products/:id,200,47,usr_yx3gcwsg,mobile,ap-southeast-1,,sku_103,
+2026-06-04T19:32:19.463Z,product_viewed,catalog-service,GET /api/products/:id,404,52,usr_yx3gcwsg,mobile,ap-southeast-1,,sku_163,
+2026-06-04T20:52:25.022Z,product_viewed,catalog-service,GET /api/products/:id,200,31,usr_rumyu6xk,mobile,eu-west-1,,sku_174,
+2026-06-04T20:53:02.748Z,product_viewed,catalog-service,GET /api/products/:id,200,43,usr_rumyu6xk,mobile,eu-west-1,,sku_155,
+2026-06-04T21:49:02.134Z,product_viewed,catalog-service,GET /api/products/:id,200,78,usr_pi2bvs7l,mobile,eu-west-1,,sku_164,
+2026-06-04T21:49:30.604Z,product_viewed,catalog-service,GET /api/products/:id,200,25,usr_pi2bvs7l,mobile,eu-west-1,,sku_104,
+2026-06-04T21:49:50.932Z,cart_item_added,cart-service,POST /api/cart/items,201,53,usr_pi2bvs7l,mobile,eu-west-1,,,
+2026-06-04T21:50:30.914Z,checkout_started,checkout-service,POST /api/checkout,200,421,usr_pi2bvs7l,mobile,eu-west-1,,,12225
+2026-06-04T21:50:41.856Z,payment_submitted,payment-service,POST /api/payments,200,549,usr_pi2bvs7l,mobile,eu-west-1,,,12225
+2026-06-04T21:51:24.022Z,order_completed,order-service,POST /api/orders,201,83,usr_pi2bvs7l,mobile,eu-west-1,,,12225
+2026-06-05T02:15:57.739Z,user_signed_in,auth-service,POST /api/auth/login,200,107,usr_oax1eb6z,mobile,us-east-1,,,
+2026-06-05T02:16:24.215Z,product_viewed,catalog-service,GET /api/products/:id,200,27,usr_oax1eb6z,mobile,us-east-1,,sku_116,
+2026-06-05T02:16:32.457Z,product_viewed,catalog-service,GET /api/products/:id,200,27,usr_oax1eb6z,mobile,us-east-1,,sku_138,
+2026-06-05T06:16:25.603Z,product_viewed,catalog-service,GET /api/products/:id,200,38,usr_y1rk2mv6,mobile,eu-west-1,,sku_131,
+2026-06-05T06:17:14.896Z,product_viewed,catalog-service,GET /api/products/:id,200,52,usr_y1rk2mv6,mobile,eu-west-1,,sku_157,
+2026-06-05T08:36:45.585Z,search_performed,search-service,GET /api/search,200,200,usr_lxdtk0zw,tablet,us-east-1,rain jacket,,
+2026-06-05T08:37:17.085Z,product_viewed,catalog-service,GET /api/products/:id,200,24,usr_lxdtk0zw,tablet,us-east-1,,sku_157,
+2026-06-05T08:37:47.999Z,product_viewed,catalog-service,GET /api/products/:id,200,37,usr_lxdtk0zw,tablet,us-east-1,,sku_146,
+2026-06-05T08:38:22.804Z,product_viewed,catalog-service,GET /api/products/:id,200,61,usr_lxdtk0zw,tablet,us-east-1,,sku_171,
+2026-06-05T10:52:21.390Z,user_signed_in,auth-service,POST /api/auth/login,200,121,usr_jqh44r7o,mobile,us-east-1,,,
+2026-06-05T10:52:30.713Z,product_viewed,catalog-service,GET /api/products/:id,200,74,usr_jqh44r7o,mobile,us-east-1,,sku_129,
+2026-06-05T10:52:59.509Z,product_viewed,catalog-service,GET /api/products/:id,200,26,usr_jqh44r7o,mobile,us-east-1,,sku_111,
+2026-06-05T10:53:51.230Z,product_viewed,catalog-service,GET /api/products/:id,200,39,usr_jqh44r7o,mobile,us-east-1,,sku_166,
+2026-06-05T10:54:42.892Z,cart_item_added,cart-service,POST /api/cart/items,201,175,usr_jqh44r7o,mobile,us-east-1,,,
+2026-06-05T10:54:54.466Z,checkout_started,checkout-service,POST /api/checkout,200,273,usr_jqh44r7o,mobile,us-east-1,,,5300
+2026-06-05T10:55:26.266Z,payment_submitted,payment-service,POST /api/payments,200,667,usr_jqh44r7o,mobile,us-east-1,,,5300
+2026-06-05T10:56:14.752Z,order_completed,order-service,POST /api/orders,201,76,usr_jqh44r7o,mobile,us-east-1,,,5300
+2026-06-05T11:10:03.849Z,product_viewed,catalog-service,GET /api/products/:id,200,35,usr_3m95l8js,mobile,us-east-1,,sku_133,
+2026-06-05T11:10:29.309Z,product_viewed,catalog-service,GET /api/products/:id,200,33,usr_3m95l8js,mobile,us-east-1,,sku_178,
+2026-06-05T11:10:37.996Z,product_viewed,catalog-service,GET /api/products/:id,200,31,usr_3m95l8js,mobile,us-east-1,,sku_143,
+2026-06-05T11:42:34.472Z,search_performed,search-service,GET /api/search,200,272,usr_7h9ic913,tablet,us-east-1,hydration flask,,
+2026-06-05T11:42:51.403Z,product_viewed,catalog-service,GET /api/products/:id,200,41,usr_7h9ic913,tablet,us-east-1,,sku_162,
+2026-06-05T11:43:20.041Z,product_viewed,catalog-service,GET /api/products/:id,200,69,usr_7h9ic913,tablet,us-east-1,,sku_175,
+2026-06-05T13:06:35.003Z,product_viewed,catalog-service,GET /api/products/:id,200,53,usr_10sav08c,mobile,eu-west-1,,sku_126,
+2026-06-05T13:07:09.073Z,product_viewed,catalog-service,GET /api/products/:id,200,40,usr_10sav08c,mobile,eu-west-1,,sku_168,
+2026-06-05T13:29:03.072Z,product_viewed,catalog-service,GET /api/products/:id,200,54,usr_znecefjk,mobile,us-east-1,,sku_116,
+2026-06-05T13:29:48.935Z,cart_item_added,cart-service,POST /api/cart/items,201,54,usr_znecefjk,mobile,us-east-1,,,
+2026-06-05T14:04:46.952Z,search_performed,search-service,GET /api/search,200,125,usr_x46jjo61,tablet,ap-southeast-1,running vest,,
+2026-06-05T14:05:20.401Z,product_viewed,catalog-service,GET /api/products/:id,200,32,usr_x46jjo61,tablet,ap-southeast-1,,sku_169,
+2026-06-05T14:23:00.838Z,search_performed,search-service,GET /api/search,200,218,usr_e3so6wxl,mobile,us-east-1,headlamp,,
+2026-06-05T14:23:09.856Z,product_viewed,catalog-service,GET /api/products/:id,200,41,usr_e3so6wxl,mobile,us-east-1,,sku_102,
+2026-06-05T14:23:23.574Z,product_viewed,catalog-service,GET /api/products/:id,200,93,usr_e3so6wxl,mobile,us-east-1,,sku_112,
+2026-06-05T14:23:54.890Z,product_viewed,catalog-service,GET /api/products/:id,200,42,usr_e3so6wxl,mobile,us-east-1,,sku_137,
+2026-06-05T14:24:46.757Z,cart_item_added,cart-service,POST /api/cart/items,201,92,usr_e3so6wxl,mobile,us-east-1,,,
+2026-06-05T15:42:00.824Z,product_viewed,catalog-service,GET /api/products/:id,200,34,usr_3dimywdt,mobile,eu-west-1,,sku_175,
+2026-06-05T15:42:40.904Z,product_viewed,catalog-service,GET /api/products/:id,200,22,usr_3dimywdt,mobile,eu-west-1,,sku_159,
+2026-06-05T15:56:26.621Z,search_performed,search-service,GET /api/search,200,171,usr_7q1g92da,mobile,us-east-1,running vest,,
+2026-06-05T15:56:52.818Z,product_viewed,catalog-service,GET /api/products/:id,200,23,usr_7q1g92da,mobile,us-east-1,,sku_137,
+2026-06-05T15:57:28.238Z,product_viewed,catalog-service,GET /api/products/:id,200,55,usr_7q1g92da,mobile,us-east-1,,sku_134,
+2026-06-05T15:58:18.349Z,product_viewed,catalog-service,GET /api/products/:id,200,30,usr_7q1g92da,mobile,us-east-1,,sku_119,
+2026-06-05T16:56:21.203Z,search_performed,search-service,GET /api/search,200,209,usr_phwmdwy3,mobile,ap-southeast-1,running vest,,
+2026-06-05T16:56:26.115Z,product_viewed,catalog-service,GET /api/products/:id,200,51,usr_phwmdwy3,mobile,ap-southeast-1,,sku_128,
+2026-06-05T16:56:40.821Z,product_viewed,catalog-service,GET /api/products/:id,200,74,usr_phwmdwy3,mobile,ap-southeast-1,,sku_170,
+2026-06-05T16:57:00.841Z,cart_item_added,cart-service,POST /api/cart/items,201,60,usr_phwmdwy3,mobile,ap-southeast-1,,,
+2026-06-05T17:08:30.328Z,user_signed_in,auth-service,POST /api/auth/login,200,309,usr_4qwhj7v0,mobile,us-east-1,,,
+2026-06-05T17:08:42.970Z,product_viewed,catalog-service,GET /api/products/:id,200,23,usr_4qwhj7v0,mobile,us-east-1,,sku_149,
+2026-06-05T17:09:26.799Z,cart_item_added,cart-service,POST /api/cart/items,201,79,usr_4qwhj7v0,mobile,us-east-1,,,
+2026-06-05T17:10:04.531Z,checkout_started,checkout-service,POST /api/checkout,200,418,usr_4qwhj7v0,mobile,us-east-1,,,11679
+2026-06-05T17:10:28.869Z,payment_submitted,payment-service,POST /api/payments,200,544,usr_4qwhj7v0,mobile,us-east-1,,,11679
+2026-06-05T17:11:20.431Z,order_completed,order-service,POST /api/orders,201,106,usr_4qwhj7v0,mobile,us-east-1,,,11679
+2026-06-05T17:39:35.963Z,product_viewed,catalog-service,GET /api/products/:id,200,42,usr_29ummn2y,mobile,ap-southeast-1,,sku_178,
+2026-06-05T17:41:39.776Z,search_performed,search-service,GET /api/search,200,161,usr_12mr721k,mobile,eu-west-1,running vest,,
+2026-06-05T17:42:15.971Z,product_viewed,catalog-service,GET /api/products/:id,200,29,usr_12mr721k,mobile,eu-west-1,,sku_104,
+2026-06-05T17:42:28.582Z,cart_item_added,cart-service,POST /api/cart/items,201,55,usr_12mr721k,mobile,eu-west-1,,,
+2026-06-05T17:55:57.787Z,product_viewed,catalog-service,GET /api/products/:id,200,48,usr_y5aaede7,desktop,us-east-1,,sku_111,
+2026-06-05T17:56:07.267Z,product_viewed,catalog-service,GET /api/products/:id,200,40,usr_y5aaede7,desktop,us-east-1,,sku_168,
+2026-06-05T17:56:31.019Z,cart_item_added,cart-service,POST /api/cart/items,201,100,usr_y5aaede7,desktop,us-east-1,,,
+2026-06-05T17:56:48.751Z,checkout_started,checkout-service,POST /api/checkout,200,270,usr_y5aaede7,desktop,us-east-1,,,22084
+2026-06-05T17:57:26.819Z,payment_submitted,payment-service,POST /api/payments,200,493,usr_y5aaede7,desktop,us-east-1,,,22084
+2026-06-05T17:57:59.758Z,product_viewed,catalog-service,GET /api/products/:id,200,30,usr_ecatj7xy,desktop,ap-southeast-1,,sku_165,
+2026-06-05T17:58:12.794Z,order_completed,order-service,POST /api/orders,201,68,usr_y5aaede7,desktop,us-east-1,,,22084
+2026-06-05T17:58:23.518Z,product_viewed,catalog-service,GET /api/products/:id,200,21,usr_ecatj7xy,desktop,ap-southeast-1,,sku_125,
+2026-06-05T17:59:06.870Z,product_viewed,catalog-service,GET /api/products/:id,200,49,usr_ecatj7xy,desktop,ap-southeast-1,,sku_157,
+2026-06-05T17:59:13.128Z,cart_item_added,cart-service,POST /api/cart/items,201,75,usr_ecatj7xy,desktop,ap-southeast-1,,,
+2026-06-05T17:59:22.292Z,checkout_started,checkout-service,POST /api/checkout,200,297,usr_ecatj7xy,desktop,ap-southeast-1,,,16326
+2026-06-05T18:01:12.831Z,search_performed,search-service,GET /api/search,200,161,usr_ht4z6pp8,mobile,us-east-1,headlamp,,
+2026-06-05T18:01:26.377Z,product_viewed,catalog-service,GET /api/products/:id,200,40,usr_ht4z6pp8,mobile,us-east-1,,sku_157,
+2026-06-05T18:09:44.916Z,search_performed,search-service,GET /api/search,200,204,usr_8ih0v4pi,mobile,eu-west-1,running vest,,
+2026-06-05T18:09:52.034Z,product_viewed,catalog-service,GET /api/products/:id,200,40,usr_8ih0v4pi,mobile,eu-west-1,,sku_115,
+2026-06-05T18:10:43.085Z,cart_item_added,cart-service,POST /api/cart/items,201,79,usr_8ih0v4pi,mobile,eu-west-1,,,
+2026-06-05T18:11:23.780Z,checkout_started,checkout-service,POST /api/checkout,200,1074,usr_8ih0v4pi,mobile,eu-west-1,,,15770
+2026-06-05T18:11:33.703Z,payment_submitted,payment-service,POST /api/payments,200,538,usr_8ih0v4pi,mobile,eu-west-1,,,15770
+2026-06-05T18:11:49.194Z,search_performed,search-service,GET /api/search,200,102,usr_u5d03nqy,mobile,eu-west-1,trail shoes,,
+2026-06-05T18:12:08.984Z,product_viewed,catalog-service,GET /api/products/:id,200,26,usr_u5d03nqy,mobile,eu-west-1,,sku_121,
+2026-06-05T18:12:15.903Z,cart_item_added,cart-service,POST /api/cart/items,201,93,usr_u5d03nqy,mobile,eu-west-1,,,
+2026-06-05T18:12:21.761Z,order_completed,order-service,POST /api/orders,201,99,usr_8ih0v4pi,mobile,eu-west-1,,,15770
+2026-06-05T18:14:09.606Z,search_performed,search-service,GET /api/search,200,194,usr_umbgjz6l,desktop,ap-southeast-1,hydration flask,,
+2026-06-05T18:14:55.986Z,product_viewed,catalog-service,GET /api/products/:id,200,54,usr_cwbhljl8,mobile,ap-southeast-1,,sku_156,
+2026-06-05T18:15:00.189Z,product_viewed,catalog-service,GET /api/products/:id,200,42,usr_umbgjz6l,desktop,ap-southeast-1,,sku_142,
+2026-06-05T18:15:33.813Z,cart_item_added,cart-service,POST /api/cart/items,201,75,usr_umbgjz6l,desktop,ap-southeast-1,,,
+2026-06-05T18:16:13.240Z,checkout_started,checkout-service,POST /api/checkout,200,710,usr_umbgjz6l,desktop,ap-southeast-1,,,9797
+2026-06-05T18:16:44.086Z,payment_submitted,payment-service,POST /api/payments,200,362,usr_umbgjz6l,desktop,ap-southeast-1,,,9797
+2026-06-05T18:17:11.080Z,order_completed,order-service,POST /api/orders,201,68,usr_umbgjz6l,desktop,ap-southeast-1,,,9797
+2026-06-05T18:17:40.666Z,search_performed,search-service,GET /api/search,200,340,usr_p4p7amcc,mobile,us-east-1,running vest,,
+2026-06-05T18:17:46.780Z,product_viewed,catalog-service,GET /api/products/:id,200,28,usr_p4p7amcc,mobile,us-east-1,,sku_143,
+2026-06-05T18:18:13.281Z,product_viewed,catalog-service,GET /api/products/:id,200,34,usr_p4p7amcc,mobile,us-east-1,,sku_130,
+2026-06-05T18:18:19.474Z,product_viewed,catalog-service,GET /api/products/:id,200,38,usr_p4p7amcc,mobile,us-east-1,,sku_103,
+2026-06-05T18:18:56.897Z,product_viewed,catalog-service,GET /api/products/:id,200,38,usr_tbg11kl8,mobile,us-east-1,,sku_116,
+2026-06-05T18:19:19.318Z,product_viewed,catalog-service,GET /api/products/:id,200,90,usr_tbg11kl8,mobile,us-east-1,,sku_149,
+2026-06-05T18:19:52.909Z,product_viewed,catalog-service,GET /api/products/:id,200,40,usr_tbg11kl8,mobile,us-east-1,,sku_148,
+2026-06-05T18:23:09.238Z,user_signed_in,auth-service,POST /api/auth/login,200,69,usr_ucn1qsd7,desktop,eu-west-1,,,
+2026-06-05T18:23:46.961Z,product_viewed,catalog-service,GET /api/products/:id,200,41,usr_ucn1qsd7,desktop,eu-west-1,,sku_174,
+2026-06-05T18:24:02.980Z,product_viewed,catalog-service,GET /api/products/:id,200,26,usr_guo6i9mv,mobile,us-east-1,,sku_140,
+2026-06-05T18:24:23.777Z,product_viewed,catalog-service,GET /api/products/:id,200,82,usr_ucn1qsd7,desktop,eu-west-1,,sku_115,
+2026-06-05T18:31:17.959Z,user_signed_in,auth-service,POST /api/auth/login,200,133,usr_gh9h1vdf,desktop,ap-southeast-1,,,
+2026-06-05T18:31:58.215Z,search_performed,search-service,GET /api/search,200,280,usr_gh9h1vdf,desktop,ap-southeast-1,rain jacket,,
+2026-06-05T18:32:32.843Z,product_viewed,catalog-service,GET /api/products/:id,200,44,usr_gh9h1vdf,desktop,ap-southeast-1,,sku_138,
+2026-06-05T18:33:25.716Z,product_viewed,catalog-service,GET /api/products/:id,200,50,usr_gh9h1vdf,desktop,ap-southeast-1,,sku_112,
+2026-06-05T18:33:48.864Z,product_viewed,catalog-service,GET /api/products/:id,200,43,usr_gh9h1vdf,desktop,ap-southeast-1,,sku_104,
+2026-06-05T18:37:15.166Z,product_viewed,catalog-service,GET /api/products/:id,200,34,usr_g5mt7ejz,tablet,us-east-1,,sku_113,
+2026-06-05T19:57:32.793Z,user_signed_in,auth-service,POST /api/auth/login,200,334,usr_5fgp89if,mobile,eu-west-1,,,
+2026-06-05T19:58:15.572Z,search_performed,search-service,GET /api/search,200,107,usr_5fgp89if,mobile,eu-west-1,headlamp,,
+2026-06-05T19:58:46.767Z,product_viewed,catalog-service,GET /api/products/:id,200,46,usr_5fgp89if,mobile,eu-west-1,,sku_100,
+2026-06-05T19:59:06.967Z,product_viewed,catalog-service,GET /api/products/:id,200,27,usr_5fgp89if,mobile,eu-west-1,,sku_106,
+2026-06-05T19:59:17.304Z,cart_item_added,cart-service,POST /api/cart/items,201,57,usr_5fgp89if,mobile,eu-west-1,,,
+2026-06-05T19:59:44.902Z,checkout_started,checkout-service,POST /api/checkout,200,323,usr_5fgp89if,mobile,eu-west-1,,,4019
+2026-06-05T20:00:13.979Z,payment_submitted,payment-service,POST /api/payments,200,513,usr_5fgp89if,mobile,eu-west-1,,,4019
+2026-06-05T20:01:07.234Z,order_completed,order-service,POST /api/orders,201,120,usr_5fgp89if,mobile,eu-west-1,,,4019
+2026-06-05T20:06:04.344Z,product_viewed,catalog-service,GET /api/products/:id,200,116,usr_17of7o3q,mobile,ap-southeast-1,,sku_117,
+2026-06-05T20:06:26.755Z,cart_item_added,cart-service,POST /api/cart/items,201,85,usr_17of7o3q,mobile,ap-southeast-1,,,
+2026-06-05T20:07:06.502Z,checkout_started,checkout-service,POST /api/checkout,200,268,usr_17of7o3q,mobile,ap-southeast-1,,,5808
+2026-06-05T20:08:07.797Z,product_viewed,catalog-service,GET /api/products/:id,200,37,usr_1t9ckp83,mobile,eu-west-1,,sku_105,
+2026-06-05T21:52:28.785Z,user_signed_in,auth-service,POST /api/auth/login,200,129,usr_1tyr6ab7,tablet,ap-southeast-1,,,
+2026-06-05T21:52:58.807Z,search_performed,search-service,GET /api/search,200,170,usr_1tyr6ab7,tablet,ap-southeast-1,headlamp,,
+2026-06-05T21:53:20.652Z,product_viewed,catalog-service,GET /api/products/:id,200,36,usr_1tyr6ab7,tablet,ap-southeast-1,,sku_148,
+2026-06-05T22:38:00.185Z,product_viewed,catalog-service,GET /api/products/:id,200,37,usr_zxbmg7o5,mobile,us-east-1,,sku_125,
+2026-06-05T22:42:09.804Z,search_performed,search-service,GET /api/search,200,81,usr_r35nlh5e,mobile,us-east-1,merino socks,,
+2026-06-05T22:42:27.287Z,product_viewed,catalog-service,GET /api/products/:id,200,40,usr_r35nlh5e,mobile,us-east-1,,sku_113,
+2026-06-05T23:18:52.131Z,product_viewed,catalog-service,GET /api/products/:id,200,34,usr_y66cyylh,desktop,ap-southeast-1,,sku_119,
+2026-06-05T23:18:59.037Z,product_viewed,catalog-service,GET /api/products/:id,200,38,usr_y66cyylh,desktop,ap-southeast-1,,sku_154,
+2026-06-05T23:19:51.426Z,product_viewed,catalog-service,GET /api/products/:id,200,23,usr_y66cyylh,desktop,ap-southeast-1,,sku_117,
+2026-06-06T00:54:02.957Z,search_performed,search-service,GET /api/search,200,69,usr_kpdo1j07,tablet,us-east-1,merino socks,,
+2026-06-06T00:54:37.870Z,product_viewed,catalog-service,GET /api/products/:id,200,128,usr_kpdo1j07,tablet,us-east-1,,sku_101,
+2026-06-06T00:54:44.506Z,product_viewed,catalog-service,GET /api/products/:id,200,54,usr_kpdo1j07,tablet,us-east-1,,sku_169,
+2026-06-06T00:55:38.874Z,cart_item_added,cart-service,POST /api/cart/items,201,99,usr_kpdo1j07,tablet,us-east-1,,,
+2026-06-06T00:55:54.573Z,search_performed,search-service,GET /api/search,200,162,usr_zm54v76f,mobile,us-east-1,running vest,,
+2026-06-06T00:56:02.440Z,checkout_started,checkout-service,POST /api/checkout,200,454,usr_kpdo1j07,tablet,us-east-1,,,15286
+2026-06-06T00:56:11.337Z,payment_submitted,payment-service,POST /api/payments,200,710,usr_kpdo1j07,tablet,us-east-1,,,15286
+2026-06-06T00:56:35.540Z,order_completed,order-service,POST /api/orders,201,87,usr_kpdo1j07,tablet,us-east-1,,,15286
+2026-06-06T00:56:39.246Z,product_viewed,catalog-service,GET /api/products/:id,200,49,usr_zm54v76f,mobile,us-east-1,,sku_102,
+2026-06-06T00:56:59.118Z,cart_item_added,cart-service,POST /api/cart/items,201,37,usr_zm54v76f,mobile,us-east-1,,,
+2026-06-06T00:57:12.829Z,checkout_started,checkout-service,POST /api/checkout,200,282,usr_zm54v76f,mobile,us-east-1,,,21280
+2026-06-06T00:57:19.406Z,payment_submitted,payment-service,POST /api/payments,200,682,usr_zm54v76f,mobile,us-east-1,,,21280
+2026-06-06T00:57:40.170Z,order_completed,order-service,POST /api/orders,201,80,usr_zm54v76f,mobile,us-east-1,,,21280
+2026-06-06T01:18:45.579Z,product_viewed,catalog-service,GET /api/products/:id,200,35,usr_6m573b9j,desktop,us-east-1,,sku_170,
+2026-06-06T01:18:50.900Z,product_viewed,catalog-service,GET /api/products/:id,200,27,usr_6m573b9j,desktop,us-east-1,,sku_155,
+2026-06-06T02:48:33.855Z,search_performed,search-service,GET /api/search,200,145,usr_8op4y2sy,mobile,ap-southeast-1,headlamp,,
+2026-06-06T02:49:23.431Z,product_viewed,catalog-service,GET /api/products/:id,200,30,usr_8op4y2sy,mobile,ap-southeast-1,,sku_154,
+2026-06-06T03:51:20.770Z,product_viewed,catalog-service,GET /api/products/:id,200,39,usr_6c55q5mn,mobile,ap-southeast-1,,sku_116,
+2026-06-06T03:51:35.681Z,product_viewed,catalog-service,GET /api/products/:id,200,68,usr_6c55q5mn,mobile,ap-southeast-1,,sku_143,
+2026-06-06T03:52:00.585Z,product_viewed,catalog-service,GET /api/products/:id,200,24,usr_6c55q5mn,mobile,ap-southeast-1,,sku_166,
+2026-06-06T06:29:20.666Z,user_signed_in,auth-service,POST /api/auth/login,200,82,usr_3n4u1hif,mobile,ap-southeast-1,,,
+2026-06-06T06:30:10.747Z,search_performed,search-service,GET /api/search,200,164,usr_3n4u1hif,mobile,ap-southeast-1,rain jacket,,
+2026-06-06T06:30:41.706Z,product_viewed,catalog-service,GET /api/products/:id,200,41,usr_3n4u1hif,mobile,ap-southeast-1,,sku_161,
+2026-06-06T06:30:48.654Z,product_viewed,catalog-service,GET /api/products/:id,200,35,usr_3n4u1hif,mobile,ap-southeast-1,,sku_160,
+2026-06-06T06:30:56.725Z,cart_item_added,cart-service,POST /api/cart/items,201,56,usr_3n4u1hif,mobile,ap-southeast-1,,,
+2026-06-06T07:50:04.793Z,user_signed_in,auth-service,POST /api/auth/login,200,131,usr_b5bvgqrw,desktop,us-east-1,,,
+2026-06-06T07:50:37.586Z,product_viewed,catalog-service,GET /api/products/:id,200,93,usr_b5bvgqrw,desktop,us-east-1,,sku_131,
+2026-06-06T07:55:54.744Z,product_viewed,catalog-service,GET /api/products/:id,200,105,usr_rjytypui,tablet,eu-west-1,,sku_136,
+2026-06-06T07:56:02.536Z,product_viewed,catalog-service,GET /api/products/:id,200,55,usr_rjytypui,tablet,eu-west-1,,sku_126,
+2026-06-06T07:56:17.912Z,product_viewed,catalog-service,GET /api/products/:id,200,27,usr_rjytypui,tablet,eu-west-1,,sku_142,
+2026-06-06T08:09:05.882Z,product_viewed,catalog-service,GET /api/products/:id,200,48,usr_92yodzj5,mobile,ap-southeast-1,,sku_129,
+2026-06-06T09:32:16.214Z,search_performed,search-service,GET /api/search,200,102,usr_5fpd5uxx,mobile,eu-west-1,trail shoes,,
+2026-06-06T09:32:40.362Z,product_viewed,catalog-service,GET /api/products/:id,200,41,usr_5fpd5uxx,mobile,eu-west-1,,sku_165,
+2026-06-06T09:33:28.322Z,product_viewed,catalog-service,GET /api/products/:id,200,51,usr_5fpd5uxx,mobile,eu-west-1,,sku_140,
+2026-06-06T09:34:19.026Z,product_viewed,catalog-service,GET /api/products/:id,200,44,usr_5fpd5uxx,mobile,eu-west-1,,sku_141,
+2026-06-06T09:41:48.960Z,search_performed,search-service,GET /api/search,200,318,usr_pjlgfn22,desktop,ap-southeast-1,running vest,,
+2026-06-06T09:42:15.375Z,product_viewed,catalog-service,GET /api/products/:id,200,42,usr_pjlgfn22,desktop,ap-southeast-1,,sku_171,
+2026-06-06T09:42:53.059Z,cart_item_added,cart-service,POST /api/cart/items,201,69,usr_pjlgfn22,desktop,ap-southeast-1,,,
+2026-06-06T09:43:01.345Z,checkout_started,checkout-service,POST /api/checkout,200,198,usr_pjlgfn22,desktop,ap-southeast-1,,,4687
+2026-06-06T09:43:25.238Z,payment_submitted,payment-service,POST /api/payments,200,865,usr_pjlgfn22,desktop,ap-southeast-1,,,4687
+2026-06-06T09:43:46.036Z,order_completed,order-service,POST /api/orders,201,109,usr_pjlgfn22,desktop,ap-southeast-1,,,4687
+2026-06-06T09:56:31.406Z,product_viewed,catalog-service,GET /api/products/:id,200,20,usr_dlzaeeao,mobile,us-east-1,,sku_170,
+2026-06-06T09:56:54.964Z,product_viewed,catalog-service,GET /api/products/:id,200,63,usr_dlzaeeao,mobile,us-east-1,,sku_138,
+2026-06-06T09:57:31.444Z,cart_item_added,cart-service,POST /api/cart/items,201,45,usr_dlzaeeao,mobile,us-east-1,,,
+2026-06-06T09:57:55.489Z,checkout_started,checkout-service,POST /api/checkout,200,443,usr_dlzaeeao,mobile,us-east-1,,,14933
+2026-06-06T09:58:12.529Z,payment_submitted,payment-service,POST /api/payments,200,1222,usr_dlzaeeao,mobile,us-east-1,,,14933
+2026-06-06T09:58:28.824Z,order_completed,order-service,POST /api/orders,201,59,usr_dlzaeeao,mobile,us-east-1,,,14933
+2026-06-06T11:24:07.897Z,product_viewed,catalog-service,GET /api/products/:id,200,47,usr_ssa5inwx,tablet,eu-west-1,,sku_180,
+2026-06-06T11:24:28.268Z,product_viewed,catalog-service,GET /api/products/:id,200,34,usr_ssa5inwx,tablet,eu-west-1,,sku_111,
+2026-06-06T12:23:44.528Z,search_performed,search-service,GET /api/search,200,178,usr_t138jbwm,tablet,ap-southeast-1,hydration flask,,
+2026-06-06T12:24:37.108Z,product_viewed,catalog-service,GET /api/products/:id,200,25,usr_t138jbwm,tablet,ap-southeast-1,,sku_154,
+2026-06-06T12:25:12.034Z,product_viewed,catalog-service,GET /api/products/:id,200,26,usr_t138jbwm,tablet,ap-southeast-1,,sku_117,
+2026-06-06T12:25:35.382Z,search_performed,search-service,GET /api/search,200,173,usr_7now3aon,desktop,us-east-1,hydration flask,,
+2026-06-06T12:25:46.057Z,product_viewed,catalog-service,GET /api/products/:id,200,46,usr_7now3aon,desktop,us-east-1,,sku_133,
+2026-06-06T12:26:23.450Z,product_viewed,catalog-service,GET /api/products/:id,200,36,usr_7now3aon,desktop,us-east-1,,sku_125,
+2026-06-06T13:40:35.303Z,product_viewed,catalog-service,GET /api/products/:id,200,72,usr_nakmnjw5,desktop,eu-west-1,,sku_108,
+2026-06-06T14:21:43.292Z,product_viewed,catalog-service,GET /api/products/:id,200,25,usr_5w7r7386,mobile,eu-west-1,,sku_143,
+2026-06-06T14:22:26.369Z,product_viewed,catalog-service,GET /api/products/:id,200,41,usr_5w7r7386,mobile,eu-west-1,,sku_131,
+2026-06-06T14:23:03.571Z,search_performed,search-service,GET /api/search,200,118,usr_e0n4l6yx,mobile,us-east-1,running vest,,
+2026-06-06T14:23:17.453Z,cart_item_added,cart-service,POST /api/cart/items,201,61,usr_5w7r7386,mobile,eu-west-1,,,
+2026-06-06T14:23:45.241Z,product_viewed,catalog-service,GET /api/products/:id,200,45,usr_e0n4l6yx,mobile,us-east-1,,sku_128,
+2026-06-06T14:23:52.933Z,product_viewed,catalog-service,GET /api/products/:id,200,48,usr_e0n4l6yx,mobile,us-east-1,,sku_112,
+2026-06-06T15:01:48.010Z,product_viewed,catalog-service,GET /api/products/:id,200,56,usr_vzkqrzqp,mobile,eu-west-1,,sku_171,
+2026-06-06T15:02:23.819Z,product_viewed,catalog-service,GET /api/products/:id,200,19,usr_vzkqrzqp,mobile,eu-west-1,,sku_180,
+2026-06-06T15:03:03.587Z,product_viewed,catalog-service,GET /api/products/:id,200,86,usr_vzkqrzqp,mobile,eu-west-1,,sku_165,
+2026-06-06T15:03:47.883Z,cart_item_added,cart-service,POST /api/cart/items,201,64,usr_vzkqrzqp,mobile,eu-west-1,,,
+2026-06-06T15:21:27.749Z,product_viewed,catalog-service,GET /api/products/:id,200,77,usr_ymqlj0d9,desktop,ap-southeast-1,,sku_161,
+2026-06-06T15:21:57.173Z,product_viewed,catalog-service,GET /api/products/:id,200,43,usr_ymqlj0d9,desktop,ap-southeast-1,,sku_167,
+2026-06-06T15:22:39.314Z,cart_item_added,cart-service,POST /api/cart/items,201,42,usr_ymqlj0d9,desktop,ap-southeast-1,,,
+2026-06-06T15:23:15.466Z,checkout_started,checkout-service,POST /api/checkout,200,449,usr_ymqlj0d9,desktop,ap-southeast-1,,,22835
+2026-06-06T15:23:38.718Z,payment_submitted,payment-service,POST /api/payments,200,382,usr_ymqlj0d9,desktop,ap-southeast-1,,,22835
+2026-06-06T15:24:08.020Z,order_completed,order-service,POST /api/orders,201,55,usr_ymqlj0d9,desktop,ap-southeast-1,,,22835
+2026-06-06T16:17:49.238Z,user_signed_in,auth-service,POST /api/auth/login,200,68,usr_6hoh8mu4,desktop,us-east-1,,,
+2026-06-06T16:18:15.234Z,product_viewed,catalog-service,GET /api/products/:id,200,58,usr_6hoh8mu4,desktop,us-east-1,,sku_152,
+2026-06-06T16:19:01.460Z,cart_item_added,cart-service,POST /api/cart/items,201,80,usr_6hoh8mu4,desktop,us-east-1,,,
+2026-06-06T16:19:25.757Z,checkout_started,checkout-service,POST /api/checkout,200,381,usr_6hoh8mu4,desktop,us-east-1,,,24178
+2026-06-06T16:19:30.193Z,payment_submitted,payment-service,POST /api/payments,200,878,usr_6hoh8mu4,desktop,us-east-1,,,24178
+2026-06-06T16:19:43.416Z,order_completed,order-service,POST /api/orders,201,151,usr_6hoh8mu4,desktop,us-east-1,,,24178
+2026-06-06T18:54:04.065Z,user_signed_in,auth-service,POST /api/auth/login,200,171,usr_vk16mw9k,desktop,ap-southeast-1,,,
+2026-06-06T18:54:15.352Z,product_viewed,catalog-service,GET /api/products/:id,200,38,usr_vk16mw9k,desktop,ap-southeast-1,,sku_164,
+2026-06-06T18:55:06.690Z,product_viewed,catalog-service,GET /api/products/:id,200,83,usr_vk16mw9k,desktop,ap-southeast-1,,sku_112,
+2026-06-06T18:55:52.169Z,product_viewed,catalog-service,GET /api/products/:id,200,31,usr_vk16mw9k,desktop,ap-southeast-1,,sku_115,
+2026-06-06T19:32:27.628Z,search_performed,search-service,GET /api/search,200,136,usr_eeb8c2mk,mobile,us-east-1,headlamp,,
+2026-06-06T19:32:52.659Z,product_viewed,catalog-service,GET /api/products/:id,200,26,usr_eeb8c2mk,mobile,us-east-1,,sku_171,
+2026-06-06T19:33:03.564Z,cart_item_added,cart-service,POST /api/cart/items,201,61,usr_eeb8c2mk,mobile,us-east-1,,,
+2026-06-06T19:33:30.336Z,checkout_started,checkout-service,POST /api/checkout,200,350,usr_eeb8c2mk,mobile,us-east-1,,,16481
+2026-06-06T19:33:54.633Z,payment_submitted,payment-service,POST /api/payments,402,938,usr_eeb8c2mk,mobile,us-east-1,,,16481
+2026-06-06T19:34:57.945Z,product_viewed,catalog-service,GET /api/products/:id,200,19,usr_a7313y4c,tablet,eu-west-1,,sku_152,
+2026-06-06T21:45:51.169Z,product_viewed,catalog-service,GET /api/products/:id,200,61,usr_8vcd1z9e,mobile,ap-southeast-1,,sku_151,
+2026-06-06T21:46:13.108Z,product_viewed,catalog-service,GET /api/products/:id,200,27,usr_8vcd1z9e,mobile,ap-southeast-1,,sku_176,
+2026-06-06T21:46:58.110Z,cart_item_added,cart-service,POST /api/cart/items,201,63,usr_8vcd1z9e,mobile,ap-southeast-1,,,
+2026-06-06T21:47:38.883Z,checkout_started,checkout-service,POST /api/checkout,200,331,usr_8vcd1z9e,mobile,ap-southeast-1,,,2064
+2026-06-06T21:47:46.965Z,payment_submitted,payment-service,POST /api/payments,200,582,usr_8vcd1z9e,mobile,ap-southeast-1,,,2064
+2026-06-06T21:48:19.360Z,order_completed,order-service,POST /api/orders,201,86,usr_8vcd1z9e,mobile,ap-southeast-1,,,2064
+2026-06-06T22:11:23.601Z,user_signed_in,auth-service,POST /api/auth/login,200,131,usr_u8id29wz,mobile,us-east-1,,,
+2026-06-06T22:11:57.853Z,search_performed,search-service,GET /api/search,200,171,usr_u8id29wz,mobile,us-east-1,merino socks,,
+2026-06-06T22:12:23.905Z,product_viewed,catalog-service,GET /api/products/:id,200,30,usr_u8id29wz,mobile,us-east-1,,sku_150,
+2026-06-06T22:13:15.056Z,product_viewed,catalog-service,GET /api/products/:id,200,57,usr_u8id29wz,mobile,us-east-1,,sku_107,
+2026-06-06T22:13:32.772Z,product_viewed,catalog-service,GET /api/products/:id,200,55,usr_u8id29wz,mobile,us-east-1,,sku_121,
+2026-06-07T00:07:14.746Z,search_performed,search-service,GET /api/search,200,308,usr_pw8wa3ll,tablet,ap-southeast-1,merino socks,,
+2026-06-07T00:07:53.208Z,product_viewed,catalog-service,GET /api/products/:id,200,55,usr_pw8wa3ll,tablet,ap-southeast-1,,sku_180,
+2026-06-07T01:09:29.933Z,product_viewed,catalog-service,GET /api/products/:id,200,31,usr_sbu3fs67,mobile,us-east-1,,sku_171,
+2026-06-07T01:09:43.540Z,product_viewed,catalog-service,GET /api/products/:id,200,82,usr_sbu3fs67,mobile,us-east-1,,sku_106,
+2026-06-07T01:09:48.117Z,cart_item_added,cart-service,POST /api/cart/items,201,58,usr_sbu3fs67,mobile,us-east-1,,,
+2026-06-07T01:10:40.559Z,checkout_started,checkout-service,POST /api/checkout,200,344,usr_sbu3fs67,mobile,us-east-1,,,4793
+2026-06-07T01:10:47.158Z,payment_submitted,payment-service,POST /api/payments,200,615,usr_sbu3fs67,mobile,us-east-1,,,4793
+2026-06-07T01:11:15.701Z,order_completed,order-service,POST /api/orders,201,65,usr_sbu3fs67,mobile,us-east-1,,,4793
+2026-06-07T02:31:10.553Z,search_performed,search-service,GET /api/search,200,185,usr_m6yqrfoi,mobile,ap-southeast-1,merino socks,,
+2026-06-07T02:32:00.948Z,product_viewed,catalog-service,GET /api/products/:id,200,61,usr_m6yqrfoi,mobile,ap-southeast-1,,sku_160,
+2026-06-07T04:11:14.910Z,product_viewed,catalog-service,GET /api/products/:id,200,51,usr_pigo5qvg,mobile,us-east-1,,sku_172,
+2026-06-07T04:11:52.002Z,product_viewed,catalog-service,GET /api/products/:id,200,49,usr_pigo5qvg,mobile,us-east-1,,sku_107,
+2026-06-07T04:15:59.063Z,user_signed_in,auth-service,POST /api/auth/login,200,109,usr_2xe5nec6,tablet,eu-west-1,,,
+2026-06-07T04:16:31.562Z,search_performed,search-service,GET /api/search,200,144,usr_2xe5nec6,tablet,eu-west-1,hydration flask,,
+2026-06-07T04:16:53.530Z,product_viewed,catalog-service,GET /api/products/:id,200,45,usr_2xe5nec6,tablet,eu-west-1,,sku_151,
+2026-06-07T04:17:29.205Z,product_viewed,catalog-service,GET /api/products/:id,200,72,usr_2xe5nec6,tablet,eu-west-1,,sku_106,
+2026-06-07T04:17:55.497Z,product_viewed,catalog-service,GET /api/products/:id,200,25,usr_2xe5nec6,tablet,eu-west-1,,sku_176,
+2026-06-07T04:59:25.710Z,search_performed,search-service,GET /api/search,200,106,usr_nz2nsjuk,mobile,us-east-1,trail shoes,,
+2026-06-07T04:59:36.290Z,product_viewed,catalog-service,GET /api/products/:id,200,25,usr_nz2nsjuk,mobile,us-east-1,,sku_159,
+2026-06-07T05:00:10.725Z,cart_item_added,cart-service,POST /api/cart/items,201,68,usr_nz2nsjuk,mobile,us-east-1,,,
+2026-06-07T05:00:27.985Z,checkout_started,checkout-service,POST /api/checkout,200,222,usr_nz2nsjuk,mobile,us-east-1,,,16085
+2026-06-07T05:00:42.949Z,payment_submitted,payment-service,POST /api/payments,200,698,usr_nz2nsjuk,mobile,us-east-1,,,16085
+2026-06-07T05:00:50.609Z,order_completed,order-service,POST /api/orders,201,138,usr_nz2nsjuk,mobile,us-east-1,,,16085
+2026-06-07T07:35:30.371Z,product_viewed,catalog-service,GET /api/products/:id,200,42,usr_zch7hfqm,tablet,us-east-1,,sku_158,
+2026-06-07T07:36:06.439Z,product_viewed,catalog-service,GET /api/products/:id,200,24,usr_zch7hfqm,tablet,us-east-1,,sku_128,
+2026-06-07T08:32:53.078Z,search_performed,search-service,GET /api/search,200,215,usr_ntnogd9v,mobile,ap-southeast-1,merino socks,,
+2026-06-07T08:33:06.314Z,product_viewed,catalog-service,GET /api/products/:id,200,79,usr_ntnogd9v,mobile,ap-southeast-1,,sku_116,
+2026-06-07T08:33:50.362Z,cart_item_added,cart-service,POST /api/cart/items,201,48,usr_ntnogd9v,mobile,ap-southeast-1,,,
+2026-06-07T08:34:04.972Z,checkout_started,checkout-service,POST /api/checkout,200,348,usr_ntnogd9v,mobile,ap-southeast-1,,,4749
+2026-06-07T08:34:26.289Z,payment_submitted,payment-service,POST /api/payments,200,546,usr_ntnogd9v,mobile,ap-southeast-1,,,4749
+2026-06-07T08:35:04.868Z,order_completed,order-service,POST /api/orders,201,95,usr_ntnogd9v,mobile,ap-southeast-1,,,4749
+2026-06-07T08:52:14.594Z,user_signed_in,auth-service,POST /api/auth/login,200,148,usr_k1d7q7o7,mobile,eu-west-1,,,
+2026-06-07T08:52:56.732Z,search_performed,search-service,GET /api/search,200,240,usr_t02aj3z3,desktop,us-east-1,trail shoes,,
+2026-06-07T08:53:01.463Z,product_viewed,catalog-service,GET /api/products/:id,200,45,usr_k1d7q7o7,mobile,eu-west-1,,sku_121,
+2026-06-07T08:53:08.611Z,product_viewed,catalog-service,GET /api/products/:id,200,41,usr_t02aj3z3,desktop,us-east-1,,sku_114,
+2026-06-07T08:53:25.921Z,product_viewed,catalog-service,GET /api/products/:id,200,39,usr_k1d7q7o7,mobile,eu-west-1,,sku_105,
+2026-06-07T08:53:54.776Z,product_viewed,catalog-service,GET /api/products/:id,200,85,usr_t02aj3z3,desktop,us-east-1,,sku_129,
+2026-06-07T08:53:55.320Z,product_viewed,catalog-service,GET /api/products/:id,200,41,usr_k1d7q7o7,mobile,eu-west-1,,sku_140,
+2026-06-07T08:54:49.156Z,cart_item_added,cart-service,POST /api/cart/items,201,46,usr_k1d7q7o7,mobile,eu-west-1,,,
+2026-06-07T08:55:37.975Z,checkout_started,checkout-service,POST /api/checkout,200,383,usr_k1d7q7o7,mobile,eu-west-1,,,16390
+2026-06-07T08:55:49.266Z,payment_submitted,payment-service,POST /api/payments,200,545,usr_k1d7q7o7,mobile,eu-west-1,,,16390
+2026-06-07T08:56:05.205Z,order_completed,order-service,POST /api/orders,201,99,usr_k1d7q7o7,mobile,eu-west-1,,,16390
+2026-06-07T09:45:02.150Z,product_viewed,catalog-service,GET /api/products/:id,200,41,usr_u2t1kpsb,mobile,us-east-1,,sku_131,
+2026-06-07T09:45:07.991Z,product_viewed,catalog-service,GET /api/products/:id,200,24,usr_u2t1kpsb,mobile,us-east-1,,sku_153,
+2026-06-07T11:26:39.554Z,search_performed,search-service,GET /api/search,200,116,usr_fhyb9lkm,mobile,ap-southeast-1,hydration flask,,
+2026-06-07T11:27:13.284Z,product_viewed,catalog-service,GET /api/products/:id,200,32,usr_fhyb9lkm,mobile,ap-southeast-1,,sku_171,
+2026-06-07T11:27:46.786Z,product_viewed,catalog-service,GET /api/products/:id,200,102,usr_fhyb9lkm,mobile,ap-southeast-1,,sku_110,
+2026-06-07T11:54:48.663Z,product_viewed,catalog-service,GET /api/products/:id,200,62,usr_uhv7kycz,mobile,eu-west-1,,sku_106,
+2026-06-07T11:55:11.672Z,product_viewed,catalog-service,GET /api/products/:id,200,26,usr_uhv7kycz,mobile,eu-west-1,,sku_149,
+2026-06-07T11:55:37.793Z,product_viewed,catalog-service,GET /api/products/:id,200,35,usr_uhv7kycz,mobile,eu-west-1,,sku_139,
+2026-06-07T13:44:54.875Z,user_signed_in,auth-service,POST /api/auth/login,200,87,usr_9jpm5jqc,mobile,eu-west-1,,,
+2026-06-07T13:45:25.986Z,search_performed,search-service,GET /api/search,200,153,usr_9jpm5jqc,mobile,eu-west-1,running vest,,
+2026-06-07T13:45:30.528Z,product_viewed,catalog-service,GET /api/products/:id,200,66,usr_9jpm5jqc,mobile,eu-west-1,,sku_142,
+2026-06-07T13:45:39.022Z,product_viewed,catalog-service,GET /api/products/:id,200,38,usr_9jpm5jqc,mobile,eu-west-1,,sku_149,
+2026-06-07T14:05:46.003Z,product_viewed,catalog-service,GET /api/products/:id,200,30,usr_towxtcuj,desktop,eu-west-1,,sku_177,
+2026-06-07T14:15:59.778Z,user_signed_in,auth-service,POST /api/auth/login,200,79,usr_9roxb9qa,mobile,us-east-1,,,
+2026-06-07T14:16:29.224Z,search_performed,search-service,GET /api/search,200,109,usr_9roxb9qa,mobile,us-east-1,headlamp,,
+2026-06-07T14:16:45.643Z,product_viewed,catalog-service,GET /api/products/:id,200,55,usr_9roxb9qa,mobile,us-east-1,,sku_128,
+2026-06-07T14:17:26.766Z,cart_item_added,cart-service,POST /api/cart/items,201,87,usr_9roxb9qa,mobile,us-east-1,,,
+2026-06-07T14:32:29.334Z,product_viewed,catalog-service,GET /api/products/:id,200,54,usr_5coog2ua,mobile,ap-southeast-1,,sku_180,
+2026-06-07T14:33:00.593Z,cart_item_added,cart-service,POST /api/cart/items,201,65,usr_5coog2ua,mobile,ap-southeast-1,,,
+2026-06-07T14:33:49.106Z,checkout_started,checkout-service,POST /api/checkout,200,217,usr_5coog2ua,mobile,ap-southeast-1,,,12442
+2026-06-07T14:34:25.006Z,payment_submitted,payment-service,POST /api/payments,402,549,usr_5coog2ua,mobile,ap-southeast-1,,,12442
+2026-06-07T14:34:45.031Z,payment_submitted,payment-service,POST /api/payments,200,731,usr_5coog2ua,mobile,ap-southeast-1,,,12442
+2026-06-07T14:35:12.982Z,order_completed,order-service,POST /api/orders,201,83,usr_5coog2ua,mobile,ap-southeast-1,,,12442
+2026-06-07T15:11:25.045Z,search_performed,search-service,GET /api/search,200,245,usr_l5kgjz9q,mobile,ap-southeast-1,running vest,,
+2026-06-07T15:11:37.390Z,product_viewed,catalog-service,GET /api/products/:id,200,24,usr_l5kgjz9q,mobile,ap-southeast-1,,sku_151,
+2026-06-07T15:11:50.376Z,product_viewed,catalog-service,GET /api/products/:id,200,44,usr_l5kgjz9q,mobile,ap-southeast-1,,sku_153,
+2026-06-07T16:20:00.883Z,product_viewed,catalog-service,GET /api/products/:id,200,49,usr_5s4bmsbm,mobile,us-east-1,,sku_133,
+2026-06-07T16:20:55.834Z,product_viewed,catalog-service,GET /api/products/:id,200,29,usr_5s4bmsbm,mobile,us-east-1,,sku_159,
+2026-06-07T16:21:31.112Z,cart_item_added,cart-service,POST /api/cart/items,201,73,usr_5s4bmsbm,mobile,us-east-1,,,
+2026-06-07T16:21:58.733Z,checkout_started,checkout-service,POST /api/checkout,200,310,usr_5s4bmsbm,mobile,us-east-1,,,16358
+2026-06-07T16:22:41.312Z,payment_submitted,payment-service,POST /api/payments,200,543,usr_5s4bmsbm,mobile,us-east-1,,,16358
+2026-06-07T16:23:35.034Z,order_completed,order-service,POST /api/orders,201,98,usr_5s4bmsbm,mobile,us-east-1,,,16358
+2026-06-07T16:44:05.647Z,product_viewed,catalog-service,GET /api/products/:id,200,70,usr_daf7oh18,tablet,eu-west-1,,sku_108,
+2026-06-07T16:44:10.202Z,cart_item_added,cart-service,POST /api/cart/items,201,77,usr_daf7oh18,tablet,eu-west-1,,,
+2026-06-07T16:45:39.758Z,user_signed_in,auth-service,POST /api/auth/login,200,81,usr_ispmpj5v,mobile,us-east-1,,,
+2026-06-07T16:46:09.105Z,product_viewed,catalog-service,GET /api/products/:id,200,45,usr_ispmpj5v,mobile,us-east-1,,sku_131,
+2026-06-07T16:46:35.128Z,product_viewed,catalog-service,GET /api/products/:id,200,53,usr_ispmpj5v,mobile,us-east-1,,sku_178,
+2026-06-07T16:47:15.426Z,product_viewed,catalog-service,GET /api/products/:id,200,35,usr_ispmpj5v,mobile,us-east-1,,sku_137,

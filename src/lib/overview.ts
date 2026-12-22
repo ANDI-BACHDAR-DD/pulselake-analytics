@@ -1,6 +1,6 @@
 import { asc, desc, eq, sql } from "drizzle-orm";
 import { asUser, type Tx } from "./db/client";
-import { eventLogs, projects, savedQueries } from "./db/schema";
+import { eventLogs, savedQueries } from "./db/schema";
 import type { LatencyBucket } from "./telemetry/percentile";
 
 export type PartitionStat = { name: string; start: Date | null; projectRows: number; totalBytes: number; brinBytes: number; btreeEstimateBytes: number };
@@ -43,17 +43,12 @@ async function partitions(tx: Tx, projectId: string): Promise<PartitionStat[]> {
   }));
 }
 
-/** Everything the workspace page shows, read as the signed-in user in one transaction. Null when they have no project. */
-export const loadOverview = (userId: string) =>
-  asUser(userId, async (tx) => {
-    const [project] = await tx.select().from(projects).orderBy(asc(projects.createdAt)).limit(1);
-    if (!project) return null;
-    return {
-      project,
-      totals: await totals(tx, project.id),
-      buckets: await latencyBuckets(tx, project.id),
-      partitions: await partitions(tx, project.id),
-      queries: await tx.select().from(savedQueries).where(eq(savedQueries.projectId, project.id)).orderBy(asc(savedQueries.createdAt)),
-      latest: await tx.select().from(eventLogs).where(eq(eventLogs.projectId, project.id)).orderBy(desc(eventLogs.occurredAt)).limit(12),
-    };
-  });
+/** Everything the overview shows about one project, read as the signed-in user in one transaction. */
+export const loadOverview = (userId: string, projectId: string) =>
+  asUser(userId, async (tx) => ({
+    totals: await totals(tx, projectId),
+    buckets: await latencyBuckets(tx, projectId),
+    partitions: await partitions(tx, projectId),
+    queries: await tx.select().from(savedQueries).where(eq(savedQueries.projectId, projectId)).orderBy(asc(savedQueries.createdAt)),
+    latest: await tx.select().from(eventLogs).where(eq(eventLogs.projectId, projectId)).orderBy(desc(eventLogs.occurredAt)).limit(12),
+  }));

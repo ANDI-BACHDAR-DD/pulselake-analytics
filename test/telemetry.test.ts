@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { FAILING_PROVIDER, generateTraffic } from "@/lib/telemetry/generate";
+import { toRow } from "@/lib/events";
+import { batchSchema } from "@/lib/ingest/schema";
+import { FAILING_PROVIDER, generateSpike, generateTraffic } from "@/lib/telemetry/generate";
 import { bucketLatency, percentile } from "@/lib/telemetry/percentile";
 
 const now = new Date("2026-12-22T09:00:00Z");
@@ -57,4 +59,23 @@ describe("percentile", () => {
     expect(buckets.reduce((sum, b) => sum + b.events, 0)).toBeGreaterThan(2_480);
     expect(buckets.every((b) => b.p50 <= b.p95 && b.p95 <= b.p99)).toBe(true);
   });
+});
+
+describe("traffic spike", () => {
+  const spike = generateSpike({ now, seed: 1 });
+  const checkout = spike.filter((e) => e.endpoint === "POST /api/checkout");
+  it("is 500 events from the last four minutes, with checkout in trouble", () => {
+    expect(spike).toHaveLength(500);
+    expect(spike.every((e) => e.occurredAt <= now && e.occurredAt.getTime() >= now.getTime() - 4 * 60_000)).toBe(true);
+    const failed = spike.filter((e) => e.statusCode >= 500);
+    expect(failed.length / spike.length).toBeGreaterThan(0.05);
+    expect(failed.every((e) => [502, 504].includes(e.statusCode) && e.endpoint === "POST /api/checkout" && e.latencyMs >= 1_200 && e.latencyMs <= 3_500)).toBe(true);
+    expect(percentile(checkout.map((e) => e.latencyMs), 0.5)).toBeGreaterThan(1_000);
+    expect(percentile(spike.map((e) => e.latencyMs), 0.99)).toBeGreaterThan(2_500);
+  });
+  it("would pass the ingestion API's own rules", () => {
+    const events = [...spike, ...events500()].map(toRow).map((r) => ({ event_name: r.event_name, service: r.service, endpoint: r.endpoint, status_code: r.status_code, latency_ms: r.latency_ms, user_id: r.user_identifier, metadata: r.metadata, occurred_at: r.occurred_at }));
+    expect(batchSchema(30, now).safeParse(events).success).toBe(true);
+  });
+  const events500 = () => events.slice(0, 500);
 });

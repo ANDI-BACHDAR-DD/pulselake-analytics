@@ -114,3 +114,27 @@ export function generateTraffic({ now, days = 7, total = 2_500, seed = 20_261 }:
   events.length = total;
   return { events: events.sort((a, b) => a.occurredAt.getTime() - b.occurredAt.getTime()), incident };
 }
+
+/**
+ * A checkout incident in progress: `total` requests from the last four minutes. Shopping carries on as usual, while
+ * about half of all checkouts take 1,200 to 3,500 ms and a good part of those end in 502 or 504.
+ */
+export function generateSpike({ now, total = 500, seed = now.getTime() }: { now: Date; total?: number; seed?: number }): TelemetryEvent[] {
+  const random = createRandom(seed);
+  const steps = Object.keys(STEPS) as [Step, ...Step[]];
+  return Array.from({ length: total }, () => {
+    // Checkout gets a third of the traffic: everyone whose payment page hangs tries again.
+    const step = random.chance(0.34) ? "checkout_started" : random.pick(steps);
+    const { service, endpoint, median, spread } = STEPS[step];
+    const stuck = step === "checkout_started" && random.chance(0.55);
+    const failed = stuck && random.chance(0.6);
+    const statusCode = failed ? random.pick([502, 504] as const) : 200;
+    return {
+      eventName: step, service, endpoint, statusCode,
+      latencyMs: stuck ? random.integer(1_200, 3_500) : random.latency(median, spread),
+      userIdentifier: `usr_${random.id(8)}`,
+      metadata: { region: random.pick(REGIONS), device: random.pick(DEVICES), request_id: `req_${random.id(12)}`, simulated: true, ...(failed && { error: statusCode === 504 ? "upstream_timeout" : "bad_gateway" }) },
+      occurredAt: new Date(now.getTime() - random.between(0, 4 * MINUTE)),
+    };
+  }).sort((a, b) => a.occurredAt.getTime() - b.occurredAt.getTime());
+}
